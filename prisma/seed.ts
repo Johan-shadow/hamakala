@@ -151,17 +151,22 @@ async function main() {
     }
   }
 
-  const demoUser = await prisma.user.upsert({
-    where: { phone: '09123456789' },
-    update: { name: 'مشتری نمونه' },
-    create: { phone: '09123456789', name: 'مشتری نمونه' },
-  });
-
   const adminPhone = process.env.ADMIN_PHONE ?? '09120000000';
   await prisma.user.upsert({
     where: { phone: adminPhone },
     update: { role: Role.ADMIN },
     create: { phone: adminPhone, name: 'مدیر هاما کالا', role: Role.ADMIN },
+  });
+
+  if (process.env.NODE_ENV === 'production' && process.env.SEED_DEMO !== 'true') {
+    console.log('Seed completed: 4 categories, 4 products');
+    return;
+  }
+
+  const demoUser = await prisma.user.upsert({
+    where: { phone: '09123456789' },
+    update: { name: 'مشتری نمونه' },
+    create: { phone: '09123456789', name: 'مشتری نمونه' },
   });
 
   const honey = await prisma.product.findUniqueOrThrow({ where: { slug: 'honey' } });
