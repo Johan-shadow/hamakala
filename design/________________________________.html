@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هاما کالا — ورود با شماره موبایل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97bda3c6d3919f72===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'honey': '#C88A2E',
+        'honey-bright': '#E0A443',
+        'sage': '#4A5D4E',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B1613',
+        'light-on-primary': '#F7F3EC',
+        'light-primary-container': '#2D2520',
+        'light-on-primary-container': '#EDE6DA',
+        'light-secondary': '#8A5A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E4C8',
+        'light-on-secondary-container': '#3D2600',
+        'light-tertiary': '#4A5D4E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F3EC',
+        'light-on-background': '#1B1613',
+        'light-surface': '#F7F3EC',
+        'light-surface-dim': '#DFD8CC',
+        'light-surface-bright': '#FAF7F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1ECE2',
+        'light-surface-container': '#EAE3D7',
+        'light-surface-container-high': '#E2D9CB',
+        'light-surface-container-highest': '#D8CEBE',
+        'light-on-surface': '#1B1613',
+        'light-surface-variant': '#E7DFD1',
+        'light-on-surface-variant': '#524942',
+        'light-outline': '#7A6F67',
+        'light-outline-variant': '#D5CBBF',
+        'light-inverse-surface': '#1B1613',
+        'light-inverse-on-surface': '#F7F3EC',
+        'light-inverse-primary': '#E0A443',
+        'dark-primary': '#E0A443',
+        'dark-on-primary': '#1B1613',
+        'dark-primary-container': '#2D2520',
+        'dark-on-primary-container': '#F7F3EC',
+        'dark-secondary': '#FFB959',
+        'dark-on-secondary': '#3D2600',
+        'dark-secondary-container': '#8A5A00',
+        'dark-on-secondary-container': '#FFF2E7',
+        'dark-tertiary': '#9BB09F',
+        'dark-on-tertiary': '#1E2A20',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14110F',
+        'dark-on-background': '#F1ECE2',
+        'dark-surface': '#14110F',
+        'dark-surface-dim': '#14110F',
+        'dark-surface-bright': '#2D2520',
+        'dark-surface-container-lowest': '#0E0C0A',
+        'dark-surface-container-low': '#1B1613',
+        'dark-surface-container': '#231D19',
+        'dark-surface-container-high': '#2D2520',
+        'dark-surface-container-highest': '#382F29',
+        'dark-on-surface': '#F1ECE2',
+        'dark-surface-variant': '#382F29',
+        'dark-on-surface-variant': '#C9BFB4',
+        'dark-outline': '#9A8E84',
+        'dark-outline-variant': '#3D342E',
+        'dark-inverse-surface': '#F1ECE2',
+        'dark-inverse-on-surface': '#1B1613',
+        'dark-inverse-primary': '#8A5A00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'headline': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&amp;family=Vazirmatn:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-honey/20">
+
+  <div class="w-full max-w-md md:max-w-lg mx-auto min-h-screen flex flex-col justify-between px-page-margin pt-gutter-md pb-gutter-xl gap-gutter-lg bg-light-surface-container-lowest md:my-6 md:rounded-3xl md:shadow-sm md:border md:border-light-outline-variant/50">
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Clean Header -->
+      <header class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/50 pb-gutter-md">
+        <a href="#cart" data-component-id="button-icon-back" data-component-type="button" data-component-variant="icon" aria-label="بازگشت به سبد خرید" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/90 backdrop-blur-sm border border-light-outline-variant/50 text-light-on-surface hover:border-honey shadow-sm transition-all active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </a>
+
+        <a href="#home" class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-honey inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">هاما کالا</span>
+        </a>
+
+        <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface-variant tabular-nums">۲ کالا</span>
+      </header>
+
+      <!-- Step Indicator -->
+      <div class="flex items-center justify-between px-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">۱</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">احراز هویت</span>
+        </div>
+        <span class="flex-1 h-px bg-light-outline-variant/60 mx-3" aria-hidden="true"></span>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm flex items-center justify-center tabular-nums">۲</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">تایید سفارش</span>
+        </div>
+      </div>
+
+      <!-- Step 2A: Phone Number Entry -->
+      <main id="step-phone" class="rounded-2xl bg-light-surface-container-low/65 border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ورود با شماره موبایل</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">برای ادامه خرید و ثبت سفارش، شماره موبایل خود را وارد کنید.</p>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">شماره موبایل</span>
+          <input id="phone-input" type="tel" dir="ltr" inputmode="numeric" maxlength="11" value="09123456789" placeholder="09123456789" class="w-full min-h-12 px-gutter-md rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant/50 font-body text-body-lg text-left tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <p id="phone-error" class="hidden font-body text-body-md text-light-error">لطفاً یک شماره موبایل معتبر ۱۱ رقمی وارد کنید.</p>
+
+        <button id="send-otp-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="sendOtp()" class="w-full inline-flex items-center justify-center gap-2 min-h-12 px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-all active:scale-[0.99] shadow-sm">
+          <span id="send-otp-label" data-design-text-token="label-lg" class="font-label text-label-lg">ارسال کد تایید</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+      </main>
+
+      <!-- Step 2B: OTP Verification (Toggled when code is sent) -->
+      <section id="step-otp" class="hidden rounded-2xl bg-light-surface-container-low/65 border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">کد تایید را وارد کنید</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              کد ۵ رقمی به شماره <span id="display-phone" dir="ltr" class="font-title text-light-on-surface tabular-nums">09123456789</span> ارسال شد.
+            </p>
+          </div>
+          <button type="button" onclick="backToPhone()" class="shrink-0 font-label text-label-sm text-light-secondary hover:text-light-primary underline underline-offset-4">ویرایش</button>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">کد تایید ۵ رقمی</span>
+          <input id="otp-input" type="text" dir="ltr" inputmode="numeric" maxlength="5" placeholder="• • • • •" class="w-full min-h-12 px-gutter-md rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant/50 font-headline text-headline-md text-center tracking-widest tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <p id="otp-error" class="hidden font-body text-body-md text-light-error">کد تایید واردشده صحیح نیست (کد نمونه: ۱۲۳۴۵).</p>
+
+        <div class="flex items-center justify-between">
+          <span id="resend-timer" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">ارسال مجدد تا ۵۹ ثانیه دیگر</span>
+          <button id="resend-btn" type="button" onclick="resendOtp()" disabled class="font-label text-label-sm text-light-on-surface-variant/50 disabled:cursor-not-allowed hover:text-light-primary transition-colors">ارسال مجدد کد</button>
+        </div>
+
+        <button id="verify-otp-btn" type="button" onclick="verifyOtp()" class="w-full inline-flex items-center justify-center gap-2 min-h-12 px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-all active:scale-[0.99] shadow-sm">
+          <span id="verify-otp-label" data-design-text-token="label-lg" class="font-label text-label-lg">تایید و ادامه خرید</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+        </button>
+      </section>
+    </div>
+
+    <!-- Session Preservation Assurance -->
+    <div class="rounded-2xl bg-light-surface-container-low/50 border border-light-outline-variant/40 p-gutter-md flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0" aria-hidden="true">verified_user</span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        سبد خرید، وزن‌ها و تعداد انتخاب‌شده شما (۸۴۵,۰۰۰ تومان) بدون تغییر حفظ می‌شود.
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    let countdown = 59, timerRef = null;
+    function startTimer() {
+      clearInterval(timerRef);
+      countdown = 59;
+      const timerEl = document.getElementById('resend-timer');
+      const resendBtn = document.getElementById('resend-btn');
+      resendBtn.disabled = true;
+      resendBtn.className = 'font-label text-label-sm text-light-on-surface-variant/50 disabled:cursor-not-allowed';
+      timerRef = setInterval(() => {
+        countdown--;
+        if (countdown <= 0) {
+          clearInterval(timerRef);
+          timerEl.textContent = 'کد را دریافت نکردید؟';
+          resendBtn.disabled = false;
+          resendBtn.className = 'font-label text-label-sm text-light-primary underline underline-offset-4 cursor-pointer';
+        } else {
+          timerEl.textContent = 'ارسال مجدد تا ' + countdown.toLocaleString('fa-IR') + ' ثانیه دیگر';
+        }
+      }, 1000);
+    }
+
+    function sendOtp() {
+      const phone = document.getElementById('phone-input').value.trim();
+      const err = document.getElementById('phone-error');
+      if (!/^09\d{9}$/.test(phone)) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      document.getElementById('send-otp-label').textContent = 'در حال ارسال...';
+      setTimeout(() => {
+        document.getElementById('display-phone').textContent = phone;
+        document.getElementById('step-phone').classList.add('hidden');
+        document.getElementById('step-otp').classList.remove('hidden');
+        document.getElementById('send-otp-label').textContent = 'ارسال کد تایید';
+        startTimer();
+      }, 350);
+    }
+
+    function backToPhone() {
+      clearInterval(timerRef);
+      document.getElementById('step-otp').classList.add('hidden');
+      document.getElementById('step-phone').classList.remove('hidden');
+    }
+
+    function resendOtp() {
+      startTimer();
+    }
+
+    function verifyOtp() {
+      const code = document.getElementById('otp-input').value.trim();
+      const err = document.getElementById('otp-error');
+      if (code.length < 5) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      document.getElementById('verify-otp-label').textContent = 'در حال انتقال به تایید سفارش...';
+    }
+  </script>
+
+
+
+</body></html>

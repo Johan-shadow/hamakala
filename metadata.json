@@ -1,0 +1,6 @@
+{
+  "name": "هاما کالا | فروشگاه خوراکی‌های اصیل",
+  "description": "فروشگاه اینترنتی هاما کالا؛ عرضه مستقیم عسل طبیعی کوهستان، شیرینی سنتی خوانساری، کشمش و گردوی تازه.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
