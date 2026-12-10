@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { ArrowLeft, MapPin, ReceiptText } from 'lucide-react';
-import { PageShell } from '@/components/layout/page-shell';
+import { Icon } from '@/components/ui/icon';
+import { MobileNav } from '@/components/layout/mobile-nav';
+import { PageHeader } from '@/components/layout/page-header';
+import { SiteFooter } from '@/components/layout/site-footer';
 import { OrderStatusBadge, OrderTimeline } from '@/components/orders/order-timeline';
 import { OrderSummary } from '@/components/orders/order-summary';
 import { PaymentResultDialog } from '@/components/checkout/payment-result-dialog';
@@ -41,25 +43,26 @@ export default async function CheckoutConfirmPage({
   const needsPayment = order.paymentStatus !== 'SUCCEEDED';
 
   return (
-    <PageShell>
+    <div className="min-h-screen bg-light-surface">
       <PaymentResultDialog
         code={order.code}
         result={result}
         paymentStatus={order.paymentStatus}
+        total={order.total}
       />
 
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-col gap-3 rounded-[28px] border border-light-outline-variant/50 bg-light-surface-container-lowest p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-light-secondary">جزئیات سفارش</span>
-              <h1 className="font-headline text-headline-lg tabular-nums text-light-on-surface">
-                {formatOrderCode(order.code)}
-              </h1>
-              <span className="font-body text-label-sm text-light-on-surface-variant">
-                ثبت‌شده در {formatDateTime(order.createdAt)}
-              </span>
-            </div>
+      <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col gap-gutter-lg bg-light-surface-container-lowest px-page-margin pt-gutter-md pb-28 md:my-6 md:max-w-3xl md:rounded-3xl md:border md:border-light-outline-variant/50 md:px-gutter-xl md:pb-gutter-xl md:shadow-sm lg:max-w-5xl">
+        <PageHeader />
+
+        <main className="mx-auto flex w-full max-w-xl flex-col gap-gutter-lg md:max-w-none">
+          <div className="flex flex-col items-center gap-2 text-center">
+            <h1 className="font-headline text-headline-lg text-light-on-surface">جزئیات سفارش</h1>
+            <p className="font-headline text-headline-md tabular-nums text-light-primary">
+              {formatOrderCode(order.code)}
+            </p>
+            <span className="font-body text-label-sm text-light-on-surface-variant">
+              ثبت‌شده در {formatDateTime(order.createdAt)}
+            </span>
             <OrderStatusBadge status={order.status} label={order.statusLabel} />
           </div>
 
@@ -72,66 +75,71 @@ export default async function CheckoutConfirmPage({
             </div>
           ) : null}
 
-          <div className="grid gap-2 border-t border-light-outline-variant/60 pt-3 sm:grid-cols-2">
-            <div className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-light-secondary" aria-hidden />
-              <div className="flex flex-col">
-                <span className="font-label text-label-sm text-light-on-surface">{order.recipientName}</span>
-                <span className="font-body text-label-sm leading-relaxed text-light-on-surface-variant">
-                  {order.phone}
-                </span>
-              </div>
+          <div className="grid grid-cols-1 items-start gap-gutter-lg md:grid-cols-12">
+            <div className="flex flex-col gap-gutter-lg md:col-span-7">
+              <section className="flex flex-col gap-gutter-md rounded-2xl border border-light-outline-variant/60 bg-light-surface-container-lowest p-gutter-lg md:rounded-3xl">
+                <h2 className="border-b border-light-outline-variant/50 pb-gutter-sm font-title text-title-md text-light-on-surface">
+                  مسیر سفارش
+                </h2>
+                {order.status === 'CANCELLED' ? (
+                  <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">
+                    این سفارش لغو شده و موجودی اقلام آزاد شده است. اگر مبلغی پرداخت کرده‌اید،
+                    برای بازگشت وجه با پشتیبانی تماس بگیرید.
+                  </p>
+                ) : (
+                  <OrderTimeline steps={order.steps} />
+                )}
+              </section>
+
+              <section className="flex flex-col gap-gutter-sm rounded-2xl border border-light-outline-variant/50 bg-light-surface-container-low/70 p-gutter-lg md:rounded-3xl">
+                <div className="flex items-start gap-2">
+                  <Icon name="person" className="mt-0.5 shrink-0 text-[20px] text-light-secondary" />
+                  <div className="flex flex-col">
+                    <span className="font-label text-label-sm text-light-on-surface">
+                      {order.recipientName}
+                    </span>
+                    <span dir="ltr" className="text-right font-body text-label-sm tabular-nums text-light-on-surface-variant">
+                      {order.phone}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Icon name="local_shipping" className="mt-0.5 shrink-0 text-[20px] text-light-secondary" />
+                  <div className="flex flex-col">
+                    <span className="font-label text-label-sm text-light-on-surface">پیگیری سفارش</span>
+                    <Link
+                      href={`/tracking?code=${encodeURIComponent(order.code)}`}
+                      className="font-body text-label-sm text-light-on-surface-variant underline-offset-4 hover:text-light-primary hover:underline"
+                    >
+                      مشاهده وضعیت ارسال
+                    </Link>
+                  </div>
+                </div>
+              </section>
             </div>
-            <div className="flex items-start gap-2">
-              <ReceiptText className="mt-0.5 h-4 w-4 shrink-0 text-light-secondary" aria-hidden />
-              <div className="flex flex-col">
-                <span className="font-label text-label-sm text-light-on-surface">پیگیری سفارش</span>
-                <Link
-                  href={`/tracking?code=${encodeURIComponent(order.code)}`}
-                  className="font-body text-label-sm text-light-on-surface-variant underline-offset-4 hover:text-light-primary hover:underline"
-                >
-                  مشاهده وضعیت ارسال
-                </Link>
-              </div>
-            </div>
+
+            <aside className="flex flex-col gap-gutter-md md:col-span-5">
+              <OrderSummary
+                items={order.items}
+                subtotal={order.subtotal}
+                shippingFee={order.shippingFee}
+                total={order.total}
+              />
+              <Link
+                href="/products"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-lg py-2 font-label text-label-lg text-light-on-surface transition-colors hover:border-honey"
+              >
+                <Icon name="arrow_back" className="text-[18px]" />
+                ادامه خرید
+              </Link>
+            </aside>
           </div>
-        </div>
+        </main>
 
-        <div className="grid gap-5 lg:grid-cols-[1fr_360px] lg:items-start">
-          <div className="flex flex-col gap-4">
-            <div className="card-sheet p-4">
-              <h2 className="mb-3 font-headline text-headline-md text-light-on-surface">
-                {order.status === 'CANCELLED' ? 'این سفارش لغو شده است' : 'مسیر سفارش'}
-              </h2>
-              {order.status === 'CANCELLED' ? (
-                <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">
-                  این سفارش لغو شده و موجودی اقلام آزاد شده است. اگر مبلغی پرداخت کرده‌اید، برای
-                  بازگشت وجه با پشتیبانی تماس بگیرید.
-                </p>
-              ) : (
-                <OrderTimeline steps={order.steps} />
-              )}
-            </div>
-
-            <Link
-              href="/products"
-              className="inline-flex w-fit items-center gap-1.5 font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-primary"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden />
-              ادامه خرید
-            </Link>
-          </div>
-
-          <aside className="flex flex-col gap-3">
-            <OrderSummary
-              items={order.items}
-              subtotal={order.subtotal}
-              shippingFee={order.shippingFee}
-              total={order.total}
-            />
-          </aside>
-        </div>
+        <SiteFooter />
       </div>
-    </PageShell>
+
+      <MobileNav />
+    </div>
   );
 }

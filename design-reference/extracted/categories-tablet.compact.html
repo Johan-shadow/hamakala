@@ -1,0 +1,112 @@
+
+
+  <div class="w-full max-w-3xl lg:max-w-5xl mx-auto min-h-[1024px] flex flex-col px-gutter-lg pt-gutter-md pb-gutter-xl gap-gutter-lg bg-light-surface-container-lowest md:shadow-sm md:border-x md:border-light-outline-variant/40">
+
+    <!-- Tablet Top Navigation Header -->
+    <header class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/50 pb-gutter-md">
+      <a href="#home" class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-honey inline-block" aria-hidden="true"></span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">هاما کالا</span>
+      </a>
+
+      <nav aria-label="ناوبری تبلت" class="flex items-center gap-gutter-xl">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">خانه</a>
+        <a href="#products" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">محصولات</a>
+        <a href="#categories" class="font-label text-label-lg text-light-primary border-b-2 border-honey pb-1">دسته‌بندی‌ها</a>
+        <a href="#tracking" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">پیگیری سفارش</a>
+      </nav>
+
+      <a href="#cart" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="سبد خرید، ۲ کالا" class="relative inline-flex items-center justify-center gap-1.5 min-w-10 h-10 px-3.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface hover:border-honey transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">سبد خرید</span>
+        <span data-design-text-token="label-sm" class="min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">۲</span>
+      </a>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">دسته‌بندی‌ها</h1>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2.5 flex-wrap" role="tablist" aria-label="دسته‌بندی محصولات">
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="selectCat(&#39;all&#39;, this)" class="cat-pill shrink-0 inline-flex items-center justify-center min-h-10 px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">همه</span>
+        </button>
+        <button data-component-id="chip-action-inactive" data-component-type="chip" data-component-variant="action" type="button" onclick="selectCat(&#39;honey&#39;, this)" class="cat-pill shrink-0 inline-flex items-center justify-center min-h-10 px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface-variant hover:border-honey transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">عسل</span>
+        </button>
+        <button data-component-id="chip-action-inactive" data-component-type="chip" data-component-variant="action" type="button" onclick="selectCat(&#39;sweets&#39;, this)" class="cat-pill shrink-0 inline-flex items-center justify-center min-h-10 px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface-variant hover:border-honey transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">شیرینی خوانساری</span>
+        </button>
+        <button data-component-id="chip-action-inactive" data-component-type="chip" data-component-variant="action" type="button" onclick="selectCat(&#39;raisins&#39;, this)" class="cat-pill shrink-0 inline-flex items-center justify-center min-h-10 px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface-variant hover:border-honey transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">کشمش</span>
+        </button>
+        <button data-component-id="chip-action-inactive" data-component-type="chip" data-component-variant="action" type="button" onclick="selectCat(&#39;walnuts&#39;, this)" class="cat-pill shrink-0 inline-flex items-center justify-center min-h-10 px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface-variant hover:border-honey transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">گردو</span>
+        </button>
+      </div>
+
+      <!-- Spacious Tablet 2x2 Image Category Grid -->
+      <section aria-label="لیست دسته‌بندی‌ها" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        <a href="#products" data-cat="honey" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="cat-card group rounded-[22px] rounded-tl-[10px] overflow-hidden bg-light-surface-container-lowest ring-1 ring-light-outline-variant/55 shadow-xs hover:ring-honey/75 hover:shadow-md transition-all flex flex-col">
+          <div class="relative w-full aspect-[4/3] overflow-hidden bg-light-surface-container-low">
+            <img src="IMG_DATA_URI" alt="عسل" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105">
+            <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-light-on-surface/10 to-transparent pointer-events-none" aria-hidden="true"></div>
+          </div>
+          <div class="relative z-10 -mt-3 flex-1 rounded-t-[18px] bg-light-surface-container-lowest px-3.5 pt-2.5 pb-3 flex flex-col gap-1.5">
+            <span class="w-5 h-0.5 rounded-full bg-honey/45 group-hover:w-7 group-hover:bg-honey transition-all" aria-hidden="true"></span>
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">عسل</h2>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant group-hover:text-light-primary transition-colors" aria-hidden="true">arrow_back</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#products" data-cat="sweets" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="cat-card group rounded-[22px] rounded-tl-[10px] overflow-hidden bg-light-surface-container-lowest ring-1 ring-light-outline-variant/55 shadow-xs hover:ring-honey/75 hover:shadow-md transition-all flex flex-col">
+          <div class="relative w-full aspect-[4/3] overflow-hidden bg-light-surface-container-low">
+            <img src="IMG_DATA_URI" alt="شیرینی خوانساری" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105">
+            <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-light-on-surface/10 to-transparent pointer-events-none" aria-hidden="true"></div>
+          </div>
+          <div class="relative z-10 -mt-3 flex-1 rounded-t-[18px] bg-light-surface-container-lowest px-3.5 pt-2.5 pb-3 flex flex-col gap-1.5">
+            <span class="w-5 h-0.5 rounded-full bg-honey/45 group-hover:w-7 group-hover:bg-honey transition-all" aria-hidden="true"></span>
+            <div class="flex items-center justify-between gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">شیرینی خوانساری</h2>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant group-hover:text-light-primary transition-colors shrink-0" aria-hidden="true">arrow_back</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#products" data-cat="raisins" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="cat-card group rounded-[22px] rounded-tl-[10px] overflow-hidden bg-light-surface-container-lowest ring-1 ring-light-outline-variant/55 shadow-xs hover:ring-honey/75 hover:shadow-md transition-all flex flex-col">
+          <div class="relative w-full aspect-[4/3] overflow-hidden bg-light-surface-container-low">
+            <img src="IMG_DATA_URI" alt="کشمش" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105">
+            <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-light-on-surface/10 to-transparent pointer-events-none" aria-hidden="true"></div>
+          </div>
+          <div class="relative z-10 -mt-3 flex-1 rounded-t-[18px] bg-light-surface-container-lowest px-3.5 pt-2.5 pb-3 flex flex-col gap-1.5">
+            <span class="w-5 h-0.5 rounded-full bg-honey/45 group-hover:w-7 group-hover:bg-honey transition-all" aria-hidden="true"></span>
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">کشمش</h2>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant group-hover:text-light-primary transition-colors" aria-hidden="true">arrow_back</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#products" data-cat="walnuts" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="cat-card group rounded-[22px] rounded-tl-[10px] overflow-hidden bg-light-surface-container-lowest ring-1 ring-light-outline-variant/55 shadow-xs hover:ring-honey/75 hover:shadow-md transition-all flex flex-col">
+          <div class="relative w-full aspect-[4/3] overflow-hidden bg-light-surface-container-low">
+            <img src="IMG_DATA_URI" alt="گردو" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105">
+            <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-light-on-surface/10 to-transparent pointer-events-none" aria-hidden="true"></div>
+          </div>
+          <div class="relative z-10 -mt-3 flex-1 rounded-t-[18px] bg-light-surface-container-lowest px-3.5 pt-2.5 pb-3 flex flex-col gap-1.5">
+            <span class="w-5 h-0.5 rounded-full bg-honey/45 group-hover:w-7 group-hover:bg-honey transition-all" aria-hidden="true"></span>
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">گردو</h2>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant group-hover:text-light-primary transition-colors" aria-hidden="true">arrow_back</span>
+            </div>
+          </div>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  
+
+
+

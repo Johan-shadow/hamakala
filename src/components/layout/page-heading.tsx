@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
+import { Icon } from '@/components/ui/icon';
 
 export function SectionHeading({
   title,
@@ -19,7 +19,7 @@ export function SectionHeading({
           className="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-primary"
         >
           <span>{linkLabel}</span>
-          <ChevronLeft className="h-4 w-4" aria-hidden />
+          <Icon name="arrow_back" className="text-[18px]" />
         </Link>
       ) : null}
     </div>
@@ -45,7 +45,7 @@ export function PageIntro({
       <div className="flex items-baseline justify-between gap-3">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{title}</h1>
         {count ? (
-          <span className="font-body text-body-md text-light-on-surface-variant tabular-nums">
+          <span className="font-body text-body-md tabular-nums text-light-on-surface-variant">
             {count}
           </span>
         ) : null}

@@ -7,48 +7,67 @@ export function OrderSummary({
   subtotal,
   shippingFee,
   total,
+  title = 'جزئیات سفارش',
 }: {
   items: OrderItemView[];
   subtotal: number;
   shippingFee: number;
   total: number;
+  title?: string;
 }) {
   return (
-    <div className="card-sheet flex flex-col gap-3 p-4">
-      <h2 className="font-headline text-headline-md text-light-on-surface">اقلام سفارش</h2>
-      <ul className="flex flex-col gap-3">
+    <section
+      aria-label={title}
+      className="flex flex-col gap-gutter-md rounded-2xl border border-light-outline-variant/50 bg-light-surface-container-low/70 p-gutter-lg md:rounded-3xl"
+    >
+      <div className="flex items-center justify-between border-b border-light-outline-variant/50 pb-gutter-sm">
+        <h2 className="font-title text-title-md text-light-on-surface">{title}</h2>
+        <span className="font-label text-label-sm tabular-nums text-light-on-surface-variant">
+          {formatNumber(items.reduce((sum, item) => sum + item.quantity, 0))} کالا
+        </span>
+      </div>
+
+      <div className="flex flex-col divide-y divide-light-outline-variant/40">
         {items.map((item) => (
-          <li key={item.id} className="flex items-center gap-3">
-            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-light-surface-container">
-              <Image src={item.image} alt={item.productName} fill sizes="56px" className="object-cover" />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate font-title text-label-lg text-light-on-surface">{item.productName}</span>
-              <span className="font-body text-label-sm text-light-on-surface-variant">
-                {item.optionLabel} × {formatNumber(item.quantity)}
+          <div key={item.id} className="flex items-center justify-between gap-2 py-2.5">
+            <div className="flex items-center gap-gutter-sm">
+              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-light-surface-container-lowest md:h-14 md:w-14">
+                <Image src={item.image} alt={item.productName} fill sizes="56px" className="object-cover" />
               </span>
-            </span>
-            <span className="shrink-0 font-label text-label-lg tabular-nums text-light-on-surface">
+              <div>
+                <p className="font-title text-title-md text-light-on-surface">{item.productName}</p>
+                <p className="font-label text-label-sm tabular-nums text-light-on-surface-variant">
+                  {item.optionLabel} · {formatNumber(item.quantity)} عدد
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 font-body text-body-md tabular-nums text-light-on-surface">
               {formatToman(item.lineTotal)}
             </span>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
 
-      <dl className="flex flex-col gap-1.5 border-t border-light-outline-variant/60 pt-3 font-body text-body-md text-light-on-surface-variant">
-        <div className="flex items-center justify-between gap-2">
-          <dt>جمع کالاها</dt>
-          <dd className="tabular-nums">{formatToman(subtotal)}</dd>
+      <div className="flex flex-col gap-1.5 border-t border-light-outline-variant/50 pt-gutter-sm">
+        <div className="flex items-center justify-between">
+          <span className="font-body text-body-md text-light-on-surface-variant">جمع اقلام</span>
+          <span className="font-body text-body-md tabular-nums text-light-on-surface">
+            {formatToman(subtotal)}
+          </span>
         </div>
-        <div className="flex items-center justify-between gap-2">
-          <dt>هزینه ارسال</dt>
-          <dd className="tabular-nums">{formatToman(shippingFee)}</dd>
+        <div className="flex items-center justify-between">
+          <span className="font-body text-body-md text-light-on-surface-variant">هزینه ارسال</span>
+          <span className="font-body text-body-md tabular-nums text-light-on-surface">
+            {formatToman(shippingFee)}
+          </span>
         </div>
-        <div className="flex items-center justify-between gap-2 pt-1 font-label text-label-lg text-light-on-surface">
-          <dt>مبلغ کل</dt>
-          <dd className="font-title text-title-md tabular-nums">{formatToman(total)}</dd>
+        <div className="flex items-center justify-between pt-1">
+          <span className="font-title text-title-md text-light-on-surface">مبلغ کل</span>
+          <span className="font-headline text-headline-md tabular-nums text-light-primary">
+            {formatToman(total)}
+          </span>
         </div>
-      </dl>
-    </div>
+      </div>
+    </section>
   );
 }

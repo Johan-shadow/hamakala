@@ -7,28 +7,28 @@ const categories = [
     slug: 'honey',
     name: 'عسل',
     description: 'عسل طبیعی کوهستان با عطر گیاهان وحشی.',
-    image: '/images/honey.jpg',
+    image: '/images/originals/stitch-asset-00-1024x1024.webp',
     sortOrder: 1,
   },
   {
     slug: 'sweets',
     name: 'شیرینی خوانساری',
     description: 'شیرینی سنتی خوانساری با دستور اصیل و پخت تازه.',
-    image: '/images/sweets.jpg',
+    image: '/images/originals/stitch-asset-01-1024x1024.webp',
     sortOrder: 2,
   },
   {
     slug: 'raisins',
     name: 'کشمش',
     description: 'کشمش آفتابی، دست‌چین و بدون مواد نگهدارنده.',
-    image: '/images/raisins.jpg',
+    image: '/images/originals/stitch-asset-02-1024x1024.webp',
     sortOrder: 3,
   },
   {
     slug: 'walnuts',
     name: 'گردو',
     description: 'گردوی تازه باغی با مغز پر و خوش‌طعم.',
-    image: '/images/walnuts.jpg',
+    image: '/images/originals/stitch-asset-03-1024x1024.webp',
     sortOrder: 4,
   },
 ];
@@ -41,8 +41,8 @@ const products = [
     description:
       'عسل خالص و طبیعی با طعم ملایم و عطر گیاهان کوهستانی، عرضه‌شده در بسته‌بندی شیشه‌ای بهداشتی.',
     packaging: 'ظرف شیشه‌ای',
-    image: '/images/honey.jpg',
-    gallery: ['/images/honey.jpg', '/images/honey-pour.jpg'],
+    image: '/images/originals/stitch-asset-00-1024x1024.webp',
+    gallery: ['/images/originals/stitch-asset-00-1024x1024.webp', '/images/originals/stitch-asset-05-1200x896.webp'],
     options: [
       { grams: 500, label: 'نیم کیلو (۵۰۰ گرم)', shortLabel: '۵۰۰ گرم', price: 480_000, isDefault: true },
       { grams: 1000, label: 'یک کیلو (۱ کیلوگرم)', shortLabel: '۱ کیلوگرم', price: 920_000, isDefault: false },
@@ -55,8 +55,8 @@ const products = [
     description:
       'شیرینی سنتی و ترد خوانساری پخته‌شده با دستور اصیل، هل طبیعی و مغز تازه، در بسته‌بندی ویژه.',
     packaging: 'جعبه بهداشتی',
-    image: '/images/sweets.jpg',
-    gallery: ['/images/sweets.jpg'],
+    image: '/images/originals/stitch-asset-01-1024x1024.webp',
+    gallery: ['/images/originals/stitch-asset-01-1024x1024.webp'],
     options: [
       { grams: 400, label: 'بسته ۴۰۰ گرمی', shortLabel: '۴۰۰ گرم', price: 320_000, isDefault: true },
     ],
@@ -68,8 +68,8 @@ const products = [
     description:
       'کشمش پلویی و آفتابی دست‌چین بدون تیزاب و مواد نگهدارنده، با طعمی شیرین و بافتی نرم و تازه.',
     packaging: 'بسته‌بندی زیپ‌کیپ',
-    image: '/images/raisins.jpg',
-    gallery: ['/images/raisins.jpg'],
+    image: '/images/originals/stitch-asset-02-1024x1024.webp',
+    gallery: ['/images/originals/stitch-asset-02-1024x1024.webp'],
     options: [
       { grams: 500, label: 'نیم کیلو (۵۰۰ گرم)', shortLabel: '۵۰۰ گرم', price: 240_000, isDefault: true },
       { grams: 1000, label: 'یک کیلو (۱ کیلوگرم)', shortLabel: '۱ کیلوگرم', price: 460_000, isDefault: false },
@@ -82,8 +82,8 @@ const products = [
     description:
       'گردوی تازه باغی با مغز پر، چرب و خوش‌طعم، دست‌چین‌شده از بهترین باغ‌های کوهستانی.',
     packaging: 'کیسه پارچه‌ای و بهداشتی',
-    image: '/images/walnuts.jpg',
-    gallery: ['/images/walnuts.jpg'],
+    image: '/images/originals/stitch-asset-03-1024x1024.webp',
+    gallery: ['/images/originals/stitch-asset-03-1024x1024.webp'],
     options: [
       { grams: 500, label: 'نیم کیلو (۵۰۰ گرم)', shortLabel: '۵۰۰ گرم', price: 590_000, isDefault: true },
       { grams: 1000, label: 'یک کیلو (۱ کیلوگرم)', shortLabel: '۱ کیلوگرم', price: 1_140_000, isDefault: false },

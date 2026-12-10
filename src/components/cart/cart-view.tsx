@@ -2,11 +2,63 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/ui/icon';
+import { Logo, mainLinks } from '@/components/layout/brand';
+import { MobileNav } from '@/components/layout/mobile-nav';
 import { changeItemQuantity, removeItem } from '@/store/cart-slice';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import type { CartDTO } from '@/lib/cart/types';
 import { formatNumber, formatToman } from '@/lib/format';
 import { useHydrated } from '@/lib/use-hydrated';
+
+function optionText(slug: string, label: string) {
+  return ['honey', 'raisins', 'walnuts'].includes(slug) ? `وزن: ${label}` : label;
+}
+
+function QuantityStepper({
+  item,
+  busy,
+  compact = false,
+}: {
+  item: { id: string; quantity: number; stock: number; productName: string };
+  busy: boolean;
+  compact?: boolean;
+}) {
+  const dispatch = useAppDispatch();
+  return (
+    <div
+      role="group"
+      aria-label={`تعداد ${item.productName}`}
+      className="inline-flex items-center gap-1 rounded-full border border-light-outline-variant/60 bg-light-surface-container-low p-0.5"
+    >
+      <button
+        type="button"
+        aria-label="کاهش تعداد"
+        disabled={busy || item.quantity <= 1}
+        onClick={() =>
+          void dispatch(changeItemQuantity({ itemId: item.id, quantity: item.quantity - 1 }))
+        }
+        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface transition-transform active:scale-95 disabled:opacity-35"
+      >
+        <Icon name="remove" className="text-[15px]" />
+      </button>
+      <span className="min-w-6 text-center font-label text-label-lg tabular-nums text-light-on-surface">
+        {formatNumber(item.quantity)}
+      </span>
+      <button
+        type="button"
+        aria-label="افزایش تعداد"
+        disabled={busy || item.quantity >= Math.min(20, item.stock)}
+        onClick={() =>
+          void dispatch(changeItemQuantity({ itemId: item.id, quantity: item.quantity + 1 }))
+        }
+        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface transition-transform active:scale-95 disabled:opacity-35"
+      >
+        <Icon name="add" className="text-[15px]" />
+      </button>
+    </div>
+  );
+}
 
 export function CartView() {
   const dispatch = useAppDispatch();
@@ -17,150 +69,250 @@ export function CartView() {
 
   if (!hydrated || !cartHydrated) {
     return (
-      <div className="flex flex-col gap-3" aria-busy="true">
-        {[0, 1].map((index) => (
-          <div
-            key={index}
-            className="h-28 animate-pulse rounded-3xl border border-light-outline-variant/50 bg-light-surface-container-low"
-          />
-        ))}
+      <div className="min-h-screen bg-light-surface">
+        <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col gap-gutter-md bg-light-surface-container-lowest px-page-margin pt-gutter-md md:my-6 md:max-w-6xl md:rounded-3xl md:border md:border-light-outline-variant/50 md:p-gutter-xl">
+          <div className="h-12 w-48 animate-pulse rounded-full bg-light-surface-container-low" />
+          {[0, 1].map((index) => (
+            <div key={index} className="h-28 animate-pulse rounded-2xl bg-light-surface-container-low" />
+          ))}
+        </div>
       </div>
     );
   }
 
-  if (cart.items.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-[28px] border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-16 text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-light-secondary-container text-light-secondary">
-          <ShoppingBag className="h-7 w-7" aria-hidden />
-        </span>
-        <h2 className="font-headline text-headline-md text-light-on-surface">سبد خرید شما خالی است</h2>
-        <p className="max-w-xs font-body text-body-md leading-relaxed text-light-on-surface-variant">
-          از میان عسل طبیعی، شیرینی خوانساری، کشمش و گردو انتخاب کنید و طعم اصیل را به خانه بیاورید.
-        </p>
-        <Link
-          href="/products"
-          className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-light-primary px-6 py-2.5 font-label text-label-lg text-light-on-primary transition-all hover:bg-light-primary-container active:scale-[0.98]"
-        >
-          مشاهده محصولات
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-        </Link>
-      </div>
-    );
-  }
+  const empty = cart.items.length === 0;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_340px] lg:items-start">
-      <div className="flex flex-col gap-3">
-        {cart.items.map((item) => {
-          const busy = mutatingItemId === item.id;
-          return (
-            <article key={item.id} className="card-sheet flex gap-3 p-3">
-              <Link
-                href={`/products/${item.productSlug}`}
-                className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-light-surface-container"
-              >
-                <Image src={item.image} alt={item.productName} fill sizes="96px" className="object-cover" />
-              </Link>
+    <div className="min-h-screen bg-light-surface">
+      {/* Mobile frame */}
+      <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col justify-between gap-gutter-lg bg-light-surface-container-lowest px-page-margin pt-gutter-md pb-28 md:hidden">
+        <div className="flex flex-col gap-gutter-md">
+          <header className="flex items-center justify-between border-b border-light-outline-variant/50 py-gutter-xs pb-gutter-md">
+            <div className="flex items-baseline gap-2">
+              <h1 className="font-headline text-headline-lg text-light-on-surface">سبد خرید</h1>
+              <span className="font-body text-body-md tabular-nums text-light-on-surface-variant">
+                ({formatNumber(cart.itemCount)} کالا)
+              </span>
+            </div>
+            <Link
+              href="/products"
+              aria-label="بستن سبد خرید"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface transition-all hover:border-honey active:scale-95"
+            >
+              <Icon name="close" className="text-[20px]" />
+            </Link>
+          </header>
 
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <div className="flex items-start justify-between gap-2">
-                  <Link
-                    href={`/products/${item.productSlug}`}
-                    className="font-title text-title-md text-light-on-surface transition-colors hover:text-light-secondary"
-                  >
-                    {item.productName}
-                  </Link>
-                  <button
-                    type="button"
-                    aria-label={`حذف ${item.productName}`}
-                    disabled={busy}
-                    onClick={() => void dispatch(removeItem({ itemId: item.id }))}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant transition-colors hover:bg-light-error-container hover:text-light-error disabled:opacity-40"
-                  >
-                    <Trash2 className="h-4 w-4" aria-hidden />
-                  </button>
-                </div>
-                <span className="font-body text-label-sm text-light-on-surface-variant">{item.optionLabel}</span>
-                <span className="font-body text-label-sm tabular-nums text-light-on-surface-variant">
-                  {formatToman(item.unitPrice)} × {formatNumber(item.quantity)}
-                </span>
-
-                <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
-                  <div className="flex items-center gap-1 rounded-full border border-light-outline-variant/70 bg-light-surface-container-lowest p-0.5">
-                    <button
-                      type="button"
-                      aria-label="کاهش تعداد"
-                      disabled={busy || item.quantity <= 1}
-                      onClick={() =>
-                        void dispatch(changeItemQuantity({ itemId: item.id, quantity: item.quantity - 1 }))
-                      }
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container disabled:opacity-35"
+          {empty ? (
+            <EmptyCart />
+          ) : (
+            <main className="flex flex-col divide-y divide-light-outline-variant/50">
+              {cart.items.map((item) => {
+                const busy = mutatingItemId === item.id;
+                return (
+                  <article key={item.id} className="flex items-center gap-gutter-md py-gutter-md">
+                    <Link
+                      href={`/products/${item.productSlug}`}
+                      className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-light-outline-variant/40 bg-light-surface-container-low"
                     >
-                      <Minus className="h-3.5 w-3.5" aria-hidden />
-                    </button>
-                    <span className="min-w-7 text-center font-label text-label-lg tabular-nums text-light-on-surface">
-                      {formatNumber(item.quantity)}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="افزایش تعداد"
-                      disabled={busy || item.quantity >= Math.min(20, item.stock)}
-                      onClick={() =>
-                        void dispatch(changeItemQuantity({ itemId: item.id, quantity: item.quantity + 1 }))
-                      }
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container disabled:opacity-35"
-                    >
-                      <Plus className="h-3.5 w-3.5" aria-hidden />
-                    </button>
-                  </div>
-                  <span className="font-title text-title-md tabular-nums text-light-on-surface">
-                    {formatToman(item.lineTotal)}
-                  </span>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+                      <Image src={item.image} alt={item.productName} fill sizes="80px" className="object-cover" />
+                    </Link>
+                    <div className="flex min-w-0 flex-1 flex-col gap-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <Link
+                            href={`/products/${item.productSlug}`}
+                            className="font-title text-title-md text-light-on-surface"
+                          >
+                            {item.productName}
+                          </Link>
+                          <p className="font-body text-body-md tabular-nums text-light-on-surface-variant">
+                            {optionText(item.productSlug, item.optionLabel)}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label={`حذف ${item.productName}`}
+                          disabled={busy}
+                          onClick={() => void dispatch(removeItem({ itemId: item.id }))}
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant transition-colors hover:bg-light-surface-container-low hover:text-light-error disabled:opacity-40"
+                        >
+                          <Icon name="delete_outline" className="text-[18px]" />
+                        </button>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <QuantityStepper item={item} busy={busy} />
+                        <span className="font-title text-title-md tabular-nums text-light-on-surface">
+                          {formatToman(item.lineTotal)}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </main>
+          )}
+        </div>
 
-        <Link
-          href="/products"
-          className="inline-flex w-fit items-center gap-1.5 font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-primary"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          ادامه خرید
-        </Link>
+        {empty ? null : (
+          <footer className="flex flex-col gap-gutter-md border-t border-light-outline-variant/60 pt-gutter-md">
+            <CartTotals cart={cart} />
+            <Link
+              href="/checkout"
+              className="inline-flex min-h-14 w-full items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-xl py-gutter-sm font-label text-label-lg text-light-on-primary shadow-sm transition-all hover:bg-light-primary-container active:scale-[0.99]"
+            >
+              <span>ادامه و تایید شماره موبایل</span>
+              <Icon name="arrow_back" className="text-[18px]" />
+            </Link>
+          </footer>
+        )}
       </div>
 
-      <aside className="card-sheet flex flex-col gap-3 p-4 lg:sticky lg:top-24">
-        <h2 className="font-headline text-headline-md text-light-on-surface">خلاصه سفارش</h2>
-        <dl className="flex flex-col gap-2 font-body text-body-md text-light-on-surface-variant">
-          <div className="flex items-center justify-between gap-2">
-            <dt>جمع کالاها</dt>
-            <dd className="tabular-nums text-light-on-surface">{formatToman(cart.subtotal)}</dd>
-          </div>
-          <div className="flex items-center justify-between gap-2">
-            <dt>هزینه ارسال</dt>
-            <dd className="tabular-nums text-light-on-surface">{formatToman(cart.shippingFee)}</dd>
-          </div>
-        </dl>
-        <div className="flex items-center justify-between gap-2 border-t border-light-outline-variant/60 pt-3">
-          <span className="font-label text-label-lg text-light-on-surface">مبلغ قابل پرداخت</span>
-          <span className="font-title text-title-md tabular-nums text-light-on-surface">
-            {formatToman(cart.total)}
+      {/* Desktop frame */}
+      <div className="mx-auto my-6 hidden w-full max-w-6xl flex-col gap-gutter-xl rounded-3xl border border-light-outline-variant/50 bg-light-surface-container-lowest px-gutter-xl pt-gutter-lg pb-gutter-xl shadow-sm md:flex">
+        <header className="flex items-center justify-between border-b border-light-outline-variant/50 py-gutter-xs pb-gutter-md">
+          <Logo />
+          <nav aria-label="ناوبری دسکتاپ" className="flex items-center gap-gutter-xl">
+            {mainLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant/60 bg-light-surface-container-low px-4 py-2 font-label text-label-lg text-light-on-surface transition-colors hover:border-honey"
+          >
+            <span>بازگشت به فروشگاه</span>
+            <Icon name="arrow_back" className="text-[18px]" />
+          </Link>
+        </header>
+
+        <div className="flex items-baseline gap-3">
+          <h1 className="font-headline text-headline-lg text-light-on-surface">سبد خرید</h1>
+          <span className="font-body text-body-md tabular-nums text-light-on-surface-variant">
+            ({formatNumber(cart.itemCount)} کالا)
           </span>
         </div>
-        <Link
-          href="/checkout"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary transition-all hover:bg-light-primary-container active:scale-[0.99]"
-        >
-          ادامه و ثبت سفارش
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-        </Link>
-        <p className="font-body text-label-sm leading-relaxed text-light-on-surface-variant">
-          ورود یا ثبت‌نام با شماره موبایل در مرحله بعد انجام می‌شود. سبد خرید شما حفظ خواهد شد.
-        </p>
-      </aside>
+
+        {empty ? (
+          <EmptyCart />
+        ) : (
+          <div className="grid flex-1 grid-cols-12 items-start gap-gutter-xl">
+            <main className="col-span-7 flex flex-col divide-y divide-light-outline-variant/50 rounded-3xl border border-light-outline-variant/40 bg-light-surface-container-low/40 px-gutter-lg">
+              {cart.items.map((item) => {
+                const busy = mutatingItemId === item.id;
+                return (
+                  <article key={item.id} className="flex items-center gap-gutter-md py-gutter-lg">
+                    <Link
+                      href={`/products/${item.productSlug}`}
+                      className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-light-outline-variant/40 bg-light-surface-container-low"
+                    >
+                      <Image src={item.image} alt={item.productName} fill sizes="96px" className="object-cover" />
+                    </Link>
+                    <div className="flex min-w-0 flex-1 flex-col gap-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <Link
+                            href={`/products/${item.productSlug}`}
+                            className="font-title text-title-md text-light-on-surface"
+                          >
+                            {item.productName}
+                          </Link>
+                          <p className="font-body text-body-md tabular-nums text-light-on-surface-variant">
+                            {optionText(item.productSlug, item.optionLabel)}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label={`حذف ${item.productName}`}
+                          disabled={busy}
+                          onClick={() => void dispatch(removeItem({ itemId: item.id }))}
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant transition-colors hover:bg-light-surface-container-low hover:text-light-error disabled:opacity-40"
+                        >
+                          <Icon name="delete_outline" className="text-[18px]" />
+                        </button>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <QuantityStepper item={item} busy={busy} />
+                        <span className="font-title text-title-md tabular-nums text-light-on-surface">
+                          {formatToman(item.lineTotal)}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </main>
+
+            <aside className="sticky top-8 col-span-5 flex flex-col gap-gutter-lg rounded-3xl border border-light-outline-variant/50 bg-light-surface-container-low/75 p-gutter-xl">
+              <h2 className="border-b border-light-outline-variant/50 pb-gutter-sm font-title text-title-md text-light-on-surface">
+                خلاصه سفارش
+              </h2>
+              <CartTotals cart={cart} />
+              <Link
+                href="/checkout"
+                className="inline-flex min-h-14 w-full items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-xl py-gutter-sm font-label text-label-lg text-light-on-primary shadow-sm transition-all hover:bg-light-primary-container active:scale-[0.99]"
+              >
+                <span>ادامه و تایید شماره موبایل</span>
+                <Icon name="arrow_back" className="text-[18px]" />
+              </Link>
+            </aside>
+          </div>
+        )}
+      </div>
+
+      <MobileNav />
+    </div>
+  );
+}
+
+function CartTotals({ cart }: { cart: CartDTO }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-between">
+        <span className="font-body text-body-md text-light-on-surface-variant">جمع کل</span>
+        <span className="font-body text-body-md tabular-nums text-light-on-surface">
+          {formatToman(cart.subtotal)}
+        </span>
+      </div>
+      <div className="flex items-center justify-between">
+        <span className="font-body text-body-md text-light-on-surface-variant">هزینه ارسال</span>
+        <span className="font-body text-body-md tabular-nums text-light-on-surface">
+          {formatToman(cart.shippingFee)}
+        </span>
+      </div>
+      <div className="flex items-center justify-between pt-1">
+        <span className="font-title text-title-md text-light-on-surface">مبلغ قابل پرداخت</span>
+        <span className="font-headline text-headline-md tabular-nums text-light-primary">
+          {formatToman(cart.total)}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function EmptyCart() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-16 text-center">
+      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-light-secondary-container text-light-secondary">
+        <Icon name="shopping_bag" className="text-[28px]" />
+      </span>
+      <h2 className="font-headline text-headline-md text-light-on-surface">سبد خرید شما خالی است</h2>
+      <p className="max-w-xs font-body text-body-md leading-relaxed text-light-on-surface-variant">
+        از میان عسل طبیعی، شیرینی خوانساری، کشمش و گردو انتخاب کنید و طعم اصیل را به خانه بیاورید.
+      </p>
+      <Link
+        href="/products"
+        className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-light-primary px-6 py-2.5 font-label text-label-lg text-light-on-primary transition-all hover:bg-light-primary-container active:scale-[0.98]"
+      >
+        مشاهده محصولات
+        <Icon name="arrow_back" className="text-[18px]" />
+      </Link>
     </div>
   );
 }

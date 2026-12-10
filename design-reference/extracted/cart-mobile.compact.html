@@ -1,0 +1,115 @@
+
+
+  <div class="w-full max-w-md md:max-w-2xl mx-auto min-h-[884px] flex flex-col justify-between px-page-margin pt-gutter-md pb-gutter-xl gap-gutter-lg bg-light-surface-container-lowest md:my-6 md:rounded-3xl md:shadow-sm md:border md:border-light-outline-variant/50">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Clean Reference Cart Header -->
+      <header class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/50 pb-gutter-md">
+        <div class="flex items-baseline gap-2">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">سبد خرید</h1>
+          <span id="cart-count-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">(۲ کالا)</span>
+        </div>
+        <a href="#products" data-component-id="button-icon-close" data-component-type="button" data-component-variant="icon" aria-label="بستن سبد خرید" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface hover:border-honey transition-all active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </a>
+      </header>
+
+      <!-- Clean White Cart Items -->
+      <main class="flex flex-col divide-y divide-light-outline-variant/50">
+        <!-- Item 1 -->
+        <article id="item-1" class="py-gutter-md flex items-center gap-gutter-md">
+          <div class="w-20 h-20 shrink-0 rounded-2xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant/40">
+            <img src="IMG_DATA_URI" alt="عسل طبیعی" class="w-full h-full object-cover">
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">عسل طبیعی</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">وزن: نیم کیلو (۵۰۰ گرم)</p>
+              </div>
+              <button type="button" onclick="removeItem(1)" aria-label="حذف عسل طبیعی" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[18px]">delete_outline</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div role="group" aria-label="تعداد عسل طبیعی" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 p-0.5">
+                <button type="button" onclick="changeCartQty(1, -1)" aria-label="کاهش تعداد" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface active:scale-95 transition-transform">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="qty-1" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface min-w-6 text-center tabular-nums">۱</span>
+                <button type="button" onclick="changeCartQty(1, 1)" aria-label="افزایش تعداد" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface active:scale-95 transition-transform">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <span id="price-1" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">۴۸۰,۰۰۰ تومان</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article id="item-2" class="py-gutter-md flex items-center gap-gutter-md">
+          <div class="w-20 h-20 shrink-0 rounded-2xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant/40">
+            <img src="IMG_DATA_URI" alt="شیرینی خوانساری" class="w-full h-full object-cover">
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">شیرینی خوانساری</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">بسته ۴۰۰ گرمی</p>
+              </div>
+              <button type="button" onclick="removeItem(2)" aria-label="حذف شیرینی خوانساری" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[18px]">delete_outline</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div role="group" aria-label="تعداد شیرینی خوانساری" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 p-0.5">
+                <button type="button" onclick="changeCartQty(2, -1)" aria-label="کاهش تعداد" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface active:scale-95 transition-transform">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="qty-2" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface min-w-6 text-center tabular-nums">۱</span>
+                <button type="button" onclick="changeCartQty(2, 1)" aria-label="افزایش تعداد" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface active:scale-95 transition-transform">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <span id="price-2" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">۳۲۰,۰۰۰ تومان</span>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <!-- Clean Reference-Style Summary & Dark Pill Checkout CTA -->
+    <footer class="border-t border-light-outline-variant/60 pt-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">جمع کل</span>
+          <span id="subtotal-val" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">۸۰۰,۰۰۰ تومان</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">هزینه ارسال</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">۴۵,۰۰۰ تومان</span>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">مبلغ قابل پرداخت</span>
+          <span id="total-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">۸۴۵,۰۰۰ تومان</span>
+        </div>
+      </div>
+
+      <a href="#auth" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-14 px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-all active:scale-[0.99] shadow-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">ادامه و تایید شماره موبایل</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+    </footer>
+
+  </div>
+
+  
+
+
+

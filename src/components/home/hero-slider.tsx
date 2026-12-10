@@ -3,33 +3,33 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft } from 'lucide-react';
+import { Icon } from '@/components/ui/icon';
+import { SiteHeader } from '@/components/layout/site-header';
 
 const slides = [
   {
-    image: '/images/hero-honey.jpg',
-    eyebrow: 'از کندوی کوهستان',
-    title: 'عسل خالص کوهستان',
-    description: 'عطر گیاهان وحشی و طعمی که هیچ شکر و افزودنی ندارد؛ مستقیم از زنبورداران محلی.',
+    image: '/images/originals/hama-hero-table-spread.jpg',
+    alt: 'عسل طبیعی و خوراکی‌های اصیل هاما کالا',
+    title: 'طعم اصیل طبیعت',
+    description: 'عسل طبیعی، شیرینی خوانساری، کشمش و گردوی تازه',
+    href: '/products',
+    cta: 'ورود به فروشگاه',
+  },
+  {
+    image: '/images/originals/hama-mountain-honey-pour.jpg',
+    alt: 'عسل طبیعی کوهستان هاما کالا',
+    title: 'عسل طبیعی کوهستان',
+    description: 'عسل خالص با عطر گیاهان کوهستانی در ظرف شیشه‌ای',
     href: '/products/honey',
-    cta: 'خرید عسل طبیعی',
+    cta: 'مشاهده عسل',
   },
   {
-    image: '/images/honey-pour.jpg',
-    eyebrow: 'پخت روزانه',
-    title: 'شیرینی تازه خوانساری',
-    description: 'شیرینی سنتی با هل، گلاب و مغز تازه؛ همان طعم اصیل خانگی در بسته‌بندی بهداشتی.',
+    image: '/images/originals/hama-khansari-pastry-plate.jpg',
+    alt: 'شیرینی سنتی خوانساری',
+    title: 'شیرینی سنتی خوانساری',
+    description: 'پخت تازه با دستور اصیل و بسته‌بندی ویژه',
     href: '/products/sweets',
-    cta: 'مشاهده شیرینی‌ها',
-  },
-  {
-    image: '/images/raisins.jpg',
-    eyebrow: 'دست‌چین از باغ',
-    title: 'کشمش آفتابی طبیعی',
-    description: 'بدون تیزاب و مواد نگهدارنده؛ خشک‌شده زیر آفتاب و بسته‌بندی‌شده در همان روز.',
-    href: '/products/raisins',
-    cta: 'خرید کشمش',
+    cta: 'مشاهده محصولات',
   },
 ];
 
@@ -49,81 +49,79 @@ export function HeroSlider() {
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  const slide = slides[index];
-
   return (
     <section
-      aria-label="معرفی هاما کالا"
-      className="relative h-[540px] w-full overflow-hidden bg-light-primary md:h-[500px]"
+      aria-label="اسلایدر معرفی"
+      className="relative h-[480px] w-full overflow-hidden bg-light-surface-container-low md:h-[520px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={slide.image}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="absolute inset-0"
-        >
-          <Image
-            src={slide.image}
-            alt={slide.title}
-            fill
-            priority={index === 0}
-            sizes="100vw"
-            className="object-cover"
-          />
-        </motion.div>
-      </AnimatePresence>
+      <SiteHeader />
+
+      {slides.map((slide, slideIndex) => {
+        const active = slideIndex === index;
+        return (
+          <div
+            key={slide.image}
+            className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+              active ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`}
+            aria-hidden={!active}
+          >
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              fill
+              priority={slideIndex === 0}
+              sizes="100vw"
+              className="object-cover"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-light-primary/85 via-light-primary/45 to-transparent"
+              aria-hidden
+            />
+            <div className="absolute inset-x-0 bottom-12 flex flex-col items-start gap-2.5 px-page-margin text-right md:px-gutter-xl">
+              {slideIndex === 0 ? (
+                <h1 className="max-w-lg font-display text-display-lg leading-tight text-light-on-primary">
+                  {slide.title}
+                </h1>
+              ) : (
+                <h2 className="max-w-lg font-display text-display-lg leading-tight text-light-on-primary">
+                  {slide.title}
+                </h2>
+              )}
+              <p className="max-w-sm font-body text-body-md text-light-on-primary/90">
+                {slide.description}
+              </p>
+              <Link
+                href={slide.href}
+                tabIndex={active ? 0 : -1}
+                className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest px-gutter-lg py-2 font-label text-label-lg text-light-primary shadow-sm transition-all hover:bg-honey-bright active:scale-[0.98]"
+              >
+                <span>{slide.cta}</span>
+                <Icon name="arrow_back" className="text-[18px]" />
+              </Link>
+            </div>
+          </div>
+        );
+      })}
 
       <div
-        className="absolute inset-0 bg-gradient-to-t from-light-primary/90 via-light-primary/45 to-light-primary/20"
-        aria-hidden
-      />
-
-      <div className="relative z-10 mx-auto flex h-full max-w-5xl flex-col items-start justify-end gap-3 px-5 pb-16 pt-24 md:px-8 md:pb-14">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={slide.title}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="flex max-w-lg flex-col items-start gap-2.5"
-          >
-            <span className="rounded-full border border-light-on-primary/25 bg-light-on-primary/10 px-3 py-1 font-label text-label-sm text-light-on-primary backdrop-blur-sm">
-              {slide.eyebrow}
-            </span>
-            <h1 className="font-display text-display-lg leading-tight text-light-on-primary">
-              {slide.title}
-            </h1>
-            <p className="max-w-md font-body text-body-lg leading-relaxed text-light-on-primary/85">
-              {slide.description}
-            </p>
-            <Link
-              href={slide.href}
-              className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest px-6 py-2.5 font-label text-label-lg text-light-primary shadow-sm transition-all hover:bg-honey-bright active:scale-[0.98]"
-            >
-              {slide.cta}
-              <ChevronLeft className="h-4 w-4" aria-hidden />
-            </Link>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-5 z-20 flex items-center justify-center gap-2 md:bottom-6">
-        {slides.map((entry, slideIndex) => (
+        className="absolute inset-x-0 bottom-9 z-20 flex items-center justify-center gap-2"
+        role="tablist"
+        aria-label="اسلایدها"
+      >
+        {slides.map((slide, slideIndex) => (
           <button
-            key={entry.image}
+            key={slide.image}
             type="button"
             onClick={() => go(slideIndex)}
-            aria-label={`نمایش اسلاید ${slideIndex + 1}`}
-            aria-current={slideIndex === index}
+            aria-label={`اسلاید ${slideIndex + 1}`}
+            aria-selected={slideIndex === index}
+            role="tab"
             className={
               slideIndex === index
-                ? 'h-1.5 w-6 rounded-full bg-light-surface-container-lowest transition-all duration-300'
+                ? 'h-1.5 w-5 rounded-full bg-light-surface-container-lowest transition-all duration-300'
                 : 'h-1.5 w-1.5 rounded-full bg-light-surface-container-lowest/55 transition-all duration-300 hover:bg-light-surface-container-lowest/85'
             }
           />

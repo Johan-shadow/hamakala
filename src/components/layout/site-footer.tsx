@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Logo } from './brand';
 
 const productLinks = [
   { href: '/products/honey', label: 'عسل طبیعی' },
@@ -21,28 +22,24 @@ export function SiteFooter() {
   return (
     <footer
       aria-label="فوتر وب‌سایت"
-      className="mt-10 bg-light-primary px-5 pb-24 pt-8 text-light-on-primary md:pb-10 md:px-8"
+      className="mt-gutter-md flex flex-col gap-gutter-lg rounded-t-3xl bg-light-primary px-page-margin pt-gutter-xl pb-28 text-light-on-primary md:px-gutter-xl md:pb-gutter-xl"
     >
-      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-12">
         <div className="flex flex-col gap-2 md:col-span-5">
-          <Link href="/" className="inline-flex w-fit items-center gap-2">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-honey-bright" aria-hidden />
-            <span className="font-headline text-headline-md text-light-on-primary">هاما کالا</span>
-          </Link>
-          <p className="max-w-sm font-body text-body-md leading-relaxed text-light-on-primary/75">
-            فروشگاه خوراکی‌های اصیل ایرانی؛ عسل طبیعی کوهستان، شیرینی خوانساری، کشمش و گردوی
-            تازه، با بسته‌بندی بهداشتی و ارسال سراسری.
+          <Logo size="lg" onDark />
+          <p className="max-w-sm font-body text-body-md text-light-on-primary/75">
+            فروشگاه اینترنتی محصولات خوراکی اصیل؛ عسل طبیعی، شیرینی خوانساری، کشمش و گردو.
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 md:col-span-3">
-          <h2 className="font-label text-label-lg text-honey-bright">دسترسی سریع</h2>
+        <div className="flex flex-col gap-2 md:col-span-2">
+          <h3 className="font-label text-label-lg text-honey-bright">دسترسی سریع</h3>
           <nav aria-label="لینک‌های فوتر" className="flex flex-col gap-1.5">
             {quickLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="w-fit font-body text-body-md text-light-on-primary/80 transition-colors hover:text-honey-bright"
+                className="font-body text-body-md text-light-on-primary/80 transition-colors hover:text-honey-bright"
               >
                 {link.label}
               </Link>
@@ -50,9 +47,9 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-2 md:col-span-4">
-          <h2 className="font-label text-label-lg text-honey-bright">محصولات</h2>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1.5">
+        <div className="flex flex-col gap-2 md:col-span-2">
+          <h3 className="font-label text-label-lg text-honey-bright">محصولات</h3>
+          <ul className="flex flex-col gap-1.5">
             {productLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -64,14 +61,26 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 font-body text-label-sm leading-relaxed text-light-on-primary/55">
-            سفارش‌ها پس از تایید پرداخت آماده و با پست پیشتاز ارسال می‌شوند. برای پیگیری، شماره
-            سفارش خود را در صفحه پیگیری وارد کنید.
-          </p>
+        </div>
+
+        <div className="flex flex-col gap-2 md:col-span-3">
+          <h3 className="font-label text-label-lg text-honey-bright">ارتباط با ما</h3>
+          <div className="flex flex-col gap-1.5 font-body text-body-md text-light-on-primary/80">
+            <span>تلفن تماس: —</span>
+            <span>ایمیل: —</span>
+          </div>
+          <div className="flex items-center gap-2 pt-1">
+            <span className="rounded-full border border-light-on-primary/15 bg-light-primary-container px-3 py-1 font-label text-label-sm text-light-on-primary">
+              اینستاگرام
+            </span>
+            <span className="rounded-full border border-light-on-primary/15 bg-light-primary-container px-3 py-1 font-label text-label-sm text-light-on-primary">
+              تلگرام
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="mx-auto mt-8 max-w-5xl border-t border-light-on-primary/15 pt-4">
+      <div className="border-t border-light-on-primary/15 pt-gutter-md">
         <p className="font-label text-label-sm text-light-on-primary/65">
           © {year} هاما کالا. تمامی حقوق محفوظ است.
         </p>

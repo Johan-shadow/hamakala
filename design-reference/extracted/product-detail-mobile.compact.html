@@ -1,0 +1,101 @@
+
+
+  <div class="w-full max-w-md md:max-w-4xl lg:max-w-5xl mx-auto min-h-[884px] flex flex-col bg-light-surface-container-lowest md:my-6 md:rounded-3xl md:overflow-hidden md:shadow-sm md:border md:border-light-outline-variant/50">
+
+    <div class="grid grid-cols-1 md:grid-cols-12 items-start">
+      <!-- Clean Large Image Stage (Matching Reference) -->
+      <div class="md:col-span-6 relative bg-light-surface-container-low">
+        <!-- Floating Top Controls -->
+        <header class="absolute top-0 inset-x-0 z-10 flex items-center justify-between px-page-margin pt-gutter-md">
+          <a href="#products" data-component-id="button-icon-back" data-component-type="button" data-component-variant="icon" aria-label="بازگشت به محصولات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/90 backdrop-blur-sm border border-light-outline-variant/50 text-light-on-surface hover:border-honey shadow-sm transition-all active:scale-95">
+            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+          </a>
+
+          <a href="#cart" data-component-id="button-icon-floating" data-component-type="button" data-component-variant="icon" aria-label="سبد خرید، ۲ کالا" class="relative inline-flex items-center justify-center gap-1.5 min-w-10 h-10 px-3 rounded-full bg-light-surface-container-lowest/85 backdrop-blur-sm border border-light-outline-variant/50 text-light-on-surface hover:border-honey shadow-sm transition-all active:scale-95">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+            <span data-design-text-token="label-sm" class="min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">۲</span>
+          </a>
+        </header>
+
+        <div class="w-full aspect-square overflow-hidden">
+          <img id="main-product-img" src="IMG_DATA_URI" alt="عسل طبیعی در ظرف شیشه‌ای" class="w-full h-full object-cover transition-opacity duration-300">
+        </div>
+
+        <!-- Floating Thumbnail Switcher (Matching Reference) -->
+        <div class="absolute bottom-10 md:bottom-4 right-page-margin flex items-center gap-2 z-10">
+          <button type="button" onclick="switchThumb(0)" id="thumb-0" aria-label="نمای اول" class="w-12 h-12 rounded-xl overflow-hidden border-2 border-light-primary bg-light-surface-container-lowest shadow-sm transition-all">
+            <img src="IMG_DATA_URI" alt class="w-full h-full object-cover">
+          </button>
+          <button type="button" onclick="switchThumb(1)" id="thumb-1" aria-label="نمای دوم" class="w-12 h-12 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest/90 opacity-80 hover:opacity-100 shadow-sm transition-all">
+            <img src="IMG_DATA_URI" alt class="w-full h-full object-cover">
+          </button>
+        </div>
+      </div>
+
+      <!-- Overlapping Clean White Detail Sheet -->
+      <main class="md:col-span-6 relative z-10 -mt-6 md:mt-0 rounded-t-3xl md:rounded-none bg-light-surface-container-lowest px-page-margin pt-gutter-lg pb-10 md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">عسل</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">عسل طبیعی</h1>
+          </div>
+          <p id="product-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">۴۸۰,۰۰۰ تومان</p>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+          عسل خالص و طبیعی با طعم ملایم و عطر گیاهان کوهستانی، عرضه‌شده در بسته‌بندی شیشه‌ای بهداشتی.
+        </p>
+
+        <!-- Weight Selector (500g / 1kg) -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">انتخاب وزن</span>
+          <div role="radiogroup" aria-label="انتخاب وزن عسل طبیعی" class="grid grid-cols-2 gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 p-1">
+            <button id="weight-500" type="button" onclick="selectWeight(500)" aria-pressed="true" class="py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-all">
+              نیم کیلو (۵۰۰ گرم)
+            </button>
+            <button id="weight-1000" type="button" onclick="selectWeight(1000)" aria-pressed="false" class="py-2.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-all">
+              یک کیلو (۱ کیلوگرم)
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean 2-Column Spec Pills -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-2xl bg-light-surface-container-low/75 border border-light-outline-variant/40 p-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">وزن خالص</span>
+            <span id="spec-weight" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">۵۰۰ گرم</span>
+          </div>
+          <div class="rounded-2xl bg-light-surface-container-low/75 border border-light-outline-variant/40 p-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">نوع بسته‌بندی</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ظرف شیشه‌ای</span>
+          </div>
+        </div>
+
+        <!-- Quantity & Primary CTA -->
+        <div class="flex flex-col gap-gutter-md pt-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">تعداد</span>
+            <div role="group" aria-label="تعداد" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant/60 p-1">
+              <button type="button" onclick="updateQty(-1)" aria-label="کاهش تعداد" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/40 text-light-on-surface hover:border-honey transition-all active:scale-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="qty-val" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface min-w-7 text-center tabular-nums">۱</span>
+              <button type="button" onclick="updateQty(1)" aria-label="افزایش تعداد" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/40 text-light-on-surface hover:border-honey transition-all active:scale-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.querySelector(&#39;#cta-text&#39;).textContent=&#39;به سبد خرید اضافه شد&#39;" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-14 px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-all active:scale-[0.99] shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span id="cta-text" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">افزودن به سبد خرید · ۴۸۰,۰۰۰ تومان</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  
+
+
+

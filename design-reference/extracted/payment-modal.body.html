@@ -1,0 +1,107 @@
+
+
+  <!-- Responsive Payment Result Modal Component -->
+  <div role="dialog" aria-modal="true" aria-labelledby="payment-modal-title" class="w-full max-w-md md:max-w-lg mx-auto rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-xl p-6 md:p-8 flex flex-col gap-6">
+
+    <!-- Modal Header with State Switcher -->
+    <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant/50 pb-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-honey inline-block" aria-hidden="true"></span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">نتیجه پرداخت</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 p-0.5" role="tablist" aria-label="وضعیت پرداخت">
+          <button type="button" onclick="setPayState(&#39;success&#39;, this)" class="pay-tab px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">موفق</button>
+          <button type="button" onclick="setPayState(&#39;failed&#39;, this)" class="pay-tab px-2.5 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors">ناموفق</button>
+          <button type="button" onclick="setPayState(&#39;pending&#39;, this)" class="pay-tab px-2.5 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors">در انتظار</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- State 1: Payment Success -->
+    <div id="state-success" class="flex flex-col gap-6">
+      <div class="rounded-2xl bg-light-surface-container-low/70 border border-light-outline-variant/50 p-6 flex flex-col items-center text-center gap-4">
+        <span class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">check</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h2 id="payment-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">پرداخت با موفقیت انجام شد</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">سفارش شما ثبت شد و در حال آماده‌سازی است.</p>
+        </div>
+
+        <div class="w-full rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-4 flex flex-col gap-2 text-right">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant">شماره سفارش</span>
+            <span class="font-title text-title-md text-light-on-surface tabular-nums">#HK-۱۴۰۳۸۲</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant">مبلغ پرداخت‌شده</span>
+            <span class="font-title text-title-md text-light-primary tabular-nums">۸۴۵,۰۰۰ تومان</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="#tracking" class="flex-1 inline-flex items-center justify-center gap-2 min-h-12 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-all shadow-sm font-label text-label-lg">
+          <span>پیگیری سفارش</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <a href="#home" class="flex-1 inline-flex items-center justify-center min-h-12 px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-honey transition-colors font-label text-label-lg">
+          بازگشت به فروشگاه
+        </a>
+      </div>
+    </div>
+
+    <!-- State 2: Payment Failed -->
+    <div id="state-failed" class="hidden flex flex-col gap-6">
+      <div class="rounded-2xl bg-light-surface-container-low/70 border border-light-outline-variant/50 p-6 flex flex-col items-center text-center gap-4">
+        <span class="w-16 h-16 rounded-full bg-light-error/15 text-light-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">close</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">پرداخت ناموفق بود</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant leading-relaxed">تراکنش تکمیل نشد. در صورت کسر وجه، مبلغ طی ۷۲ ساعت بازگردانده می‌شود. سبد خرید شما حفظ شده است.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="#checkout" class="flex-1 inline-flex items-center justify-center gap-2 min-h-12 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-all shadow-sm font-label text-label-lg">
+          <span>تلاش مجدد پرداخت</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+        </a>
+        <a href="#cart" class="flex-1 inline-flex items-center justify-center min-h-12 px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-honey transition-colors font-label text-label-lg">
+          بازگشت به سبد خرید
+        </a>
+      </div>
+    </div>
+
+    <!-- State 3: Payment Pending -->
+    <div id="state-pending" class="hidden flex flex-col gap-6">
+      <div class="rounded-2xl bg-light-surface-container-low/70 border border-light-outline-variant/50 p-6 flex flex-col items-center text-center gap-4">
+        <span class="w-16 h-16 rounded-full bg-honey/20 text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">schedule</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">در انتظار تایید پرداخت</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant leading-relaxed">تراکنش شما در حال بررسی توسط درگاه بانکی است. لطفاً چند لحظه صبر کنید.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button type="button" onclick="setPayState(&#39;success&#39;, document.querySelector(&#39;.pay-tab&#39;))" class="flex-1 inline-flex items-center justify-center gap-2 min-h-12 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-all shadow-sm font-label text-label-lg">
+          <span>بررسی مجدد وضعیت</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+        </button>
+        <a href="#tracking" class="flex-1 inline-flex items-center justify-center min-h-12 px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-honey transition-colors font-label text-label-lg">
+          پیگیری سفارش
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  
+
+
+

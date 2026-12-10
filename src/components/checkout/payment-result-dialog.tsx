@@ -4,18 +4,19 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import Dialog from '@mui/material/Dialog';
-import DialogContent from '@mui/material/DialogContent';
-import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
-import { formatOrderCode } from '@/lib/format';
+import { Icon } from '@/components/ui/icon';
+import { formatOrderCode, formatToman } from '@/lib/format';
 
 export function PaymentResultDialog({
   code,
   result,
   paymentStatus,
+  total,
 }: {
   code: string;
   result: 'success' | 'failed' | null;
   paymentStatus: string | null;
+  total: number;
 }) {
   const [open, setOpen] = useState(result !== null);
   const [pending, setPending] = useState(false);
@@ -60,75 +61,124 @@ export function PaymentResultDialog({
       open={open}
       onClose={() => setOpen(false)}
       fullWidth
-      maxWidth="xs"
+      maxWidth="sm"
       aria-labelledby="payment-result-title"
+      slotProps={{
+        backdrop: { className: 'bg-light-on-surface/40 backdrop-blur-sm' },
+        paper: {
+          className:
+            '!m-4 !w-full !max-w-md overflow-hidden rounded-3xl border border-light-outline-variant/60 bg-light-surface-container-lowest shadow-xl md:!max-w-lg',
+        },
+      }}
     >
-      <DialogContent className="flex flex-col items-center gap-4 px-6 py-8 text-center">
-        <span
-          className={
-            success
-              ? 'flex h-16 w-16 items-center justify-center rounded-full bg-success/12 text-success'
-              : 'flex h-16 w-16 items-center justify-center rounded-full bg-light-error-container text-light-error'
-          }
-        >
-          {success ? (
-            <CheckCircle2 className="h-9 w-9" aria-hidden />
-          ) : (
-            <XCircle className="h-9 w-9" aria-hidden />
-          )}
-        </span>
-
-        <div className="flex flex-col gap-1.5">
-          <h2 id="payment-result-title" className="font-headline text-headline-md text-light-on-surface">
-            {success ? 'پرداخت با موفقیت انجام شد' : 'پرداخت تکمیل نشد'}
-          </h2>
-          <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">
-            {success
-              ? 'سفارش شما ثبت شد و برای آماده‌سازی به انبار ارسال شد.'
-              : paymentStatus === 'CANCELED'
-                ? 'پرداخت از سوی شما لغو شد. سفارش و سبد خرید حفظ شده است و می‌توانید دوباره پرداخت کنید.'
-                : 'پرداخت تایید نشد. سفارش شما حفظ شده است؛ می‌توانید دوباره تلاش کنید.'}
-          </p>
-          <p className="font-label text-label-lg tabular-nums text-light-secondary">
-            شماره سفارش: {formatOrderCode(code)}
-          </p>
-        </div>
-
-        {error ? (
-          <p role="alert" className="w-full rounded-2xl bg-light-error-container px-4 py-3 font-body text-label-sm text-light-on-error-container">
-            {error}
-          </p>
-        ) : null}
-
-        <div className="flex w-full flex-col gap-2">
-          {success ? (
-            <Link
-              href={`/tracking?code=${encodeURIComponent(code)}`}
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary transition-all hover:bg-light-primary-container"
+      <div className="flex flex-col gap-6 p-6 md:p-8">
+        <div className="flex items-center justify-between gap-2 border-b border-light-outline-variant/50 pb-4">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-2 w-2 rounded-full bg-honey" aria-hidden />
+            <span className="font-headline text-title-md text-light-on-surface">نتیجه پرداخت</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span
+              className={
+                success
+                  ? 'rounded-full bg-light-primary px-2.5 py-1 font-label text-label-sm text-light-on-primary'
+                  : 'rounded-full bg-light-error-container px-2.5 py-1 font-label text-label-sm text-light-on-error-container'
+              }
             >
-              پیگیری سفارش
-            </Link>
-          ) : (
+              {success ? 'موفق' : 'ناموفق'}
+            </span>
             <button
               type="button"
-              onClick={retryPayment}
-              disabled={pending}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary transition-all hover:bg-light-primary-container disabled:opacity-50"
+              onClick={() => setOpen(false)}
+              aria-label="بستن"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors hover:text-light-on-surface"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden />
-              {pending ? 'در حال انتقال…' : 'تلاش دوباره برای پرداخت'}
+              <Icon name="close" className="text-[18px]" />
             </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-light-outline-variant px-6 py-2.5 font-label text-label-lg text-light-on-surface transition-colors hover:bg-light-surface-container-low"
-          >
-            {success ? 'بستن' : 'بازگشت به سفارش'}
-          </button>
+          </div>
         </div>
-      </DialogContent>
+
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-light-outline-variant/50 bg-light-surface-container-low/70 p-6 text-center">
+            <span
+              className={
+                success
+                  ? 'flex h-16 w-16 items-center justify-center rounded-full bg-light-primary text-light-on-primary shadow-sm'
+                  : 'flex h-16 w-16 items-center justify-center rounded-full bg-light-error/15 text-light-error'
+              }
+            >
+              <Icon name={success ? 'check' : 'close'} className="text-[32px]" />
+            </span>
+            <div className="flex flex-col gap-1">
+              <h2 id="payment-result-title" className="font-headline text-headline-md text-light-on-surface">
+                {success ? 'پرداخت با موفقیت انجام شد' : 'پرداخت ناموفق بود'}
+              </h2>
+              <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">
+                {success
+                  ? 'سفارش شما ثبت شد و در حال آماده‌سازی است.'
+                  : paymentStatus === 'CANCELED'
+                    ? 'تراکنش از سوی شما لغو شد. سفارش و سبد خرید حفظ شده است و می‌توانید دوباره پرداخت کنید.'
+                    : 'تراکنش تکمیل نشد. در صورت کسر وجه، مبلغ طی ۷۲ ساعت بازگردانده می‌شود. سبد خرید شما حفظ شده است.'}
+              </p>
+            </div>
+
+            {success ? (
+              <div className="flex w-full flex-col gap-2 rounded-2xl border border-light-outline-variant/60 bg-light-surface-container-lowest p-4 text-right">
+                <div className="flex items-center justify-between">
+                  <span className="font-body text-body-md text-light-on-surface-variant">شماره سفارش</span>
+                  <span dir="ltr" className="font-title text-title-md tabular-nums text-light-on-surface">
+                    {formatOrderCode(code)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-body text-body-md text-light-on-surface-variant">مبلغ پرداخت‌شده</span>
+                  <span className="font-title text-title-md tabular-nums text-light-primary">
+                    {formatToman(total)}
+                  </span>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          {error ? (
+            <p
+              role="alert"
+              className="rounded-2xl bg-light-error-container px-4 py-3 font-body text-label-sm text-light-on-error-container"
+            >
+              {error}
+            </p>
+          ) : null}
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {success ? (
+              <Link
+                href={`/tracking?code=${encodeURIComponent(code)}`}
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-2.5 font-label text-label-lg text-light-on-primary shadow-sm transition-all hover:bg-light-primary-container"
+              >
+                <span>پیگیری سفارش</span>
+                <Icon name="arrow_back" className="text-[18px]" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={retryPayment}
+                disabled={pending}
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-2.5 font-label text-label-lg text-light-on-primary shadow-sm transition-all hover:bg-light-primary-container disabled:opacity-50"
+              >
+                <span>{pending ? 'در حال انتقال…' : 'تلاش مجدد پرداخت'}</span>
+                <Icon name="refresh" className="text-[18px]" />
+              </button>
+            )}
+
+            <Link
+              href={success ? '/' : '/cart'}
+              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-5 py-2.5 font-label text-label-lg text-light-on-surface transition-colors hover:border-honey"
+            >
+              {success ? 'بازگشت به فروشگاه' : 'بازگشت به سبد خرید'}
+            </Link>
+          </div>
+        </div>
+      </div>
     </Dialog>
   );
 }

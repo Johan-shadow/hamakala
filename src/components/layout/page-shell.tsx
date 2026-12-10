@@ -1,22 +1,29 @@
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { SiteFooter } from '@/components/layout/site-footer';
-import { SiteHeader } from '@/components/layout/site-header';
+
+const baseFrame =
+  'mx-auto flex w-full flex-col bg-light-surface-container-lowest md:my-6 md:rounded-3xl md:border md:border-light-outline-variant/50 md:shadow-sm';
 
 export function PageShell({
   children,
-  wide = false,
+  footer = false,
+  mobileNav = true,
+  clip = false,
+  frameClassName = 'max-w-md min-h-[884px]',
 }: {
   children: React.ReactNode;
-  wide?: boolean;
+  footer?: boolean;
+  mobileNav?: boolean;
+  clip?: boolean;
+  frameClassName?: string;
 }) {
   return (
-    <>
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-5 md:px-8 md:pb-10 md:pt-8">
-        <div className={wide ? '' : 'mx-auto w-full'}>{children}</div>
-      </main>
-      <SiteFooter />
-      <MobileNav />
-    </>
+    <div className="min-h-screen bg-light-surface">
+      <div className={`${baseFrame} ${clip ? 'overflow-hidden' : ''} ${frameClassName}`}>
+        {children}
+        {footer ? <SiteFooter /> : null}
+      </div>
+      {mobileNav ? <MobileNav /> : null}
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { CategoryPills } from '@/components/catalog/category-pills';
+import Link from 'next/link';
 import { ProductCard } from '@/components/catalog/product-card';
-import { PageIntro } from '@/components/layout/page-heading';
+import { PageHeader } from '@/components/layout/page-header';
 import { PageShell } from '@/components/layout/page-shell';
 import { getCategories, getProducts } from '@/lib/catalog/service';
 import { formatNumber } from '@/lib/format';
@@ -23,35 +23,54 @@ export default async function ProductsPage({
   const activeCategory = categories.find((entry) => entry.slug === category);
 
   return (
-    <PageShell>
-      <div className="flex flex-col gap-5">
-        <PageIntro
-          eyebrow="فروشگاه هاما"
-          title={activeCategory ? activeCategory.name : 'همه محصولات'}
-          description={
-            activeCategory?.description ??
-            'خوراکی‌های اصیل ایرانی با بسته‌بندی بهداشتی؛ عسل کوهستان، شیرینی خوانساری، کشمش آفتابی و گردوی تازه.'
-          }
-          count={`${formatNumber(products.length)} محصول`}
-        />
+    <PageShell
+      mobileNav
+      frameClassName="mx-auto min-h-[884px] max-w-md px-page-margin pt-gutter-md pb-28 gap-gutter-lg md:max-w-3xl md:px-gutter-xl md:pt-gutter-lg md:pb-gutter-xl lg:max-w-6xl"
+    >
+      <PageHeader />
 
-        <CategoryPills categories={categories} active={category} />
+      <main className="flex flex-col gap-gutter-lg">
+        <div className="flex items-baseline justify-between">
+          <h1 className="font-headline text-headline-lg text-light-on-surface">محصولات</h1>
+          <span className="font-body text-body-md tabular-nums text-light-on-surface-variant">
+            {formatNumber(products.length)} محصول
+          </span>
+        </div>
+
+        {activeCategory ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full border border-honey/40 bg-honey/15 px-3 py-1 font-label text-label-sm text-light-primary">
+              دسته: {activeCategory.name}
+              <Link href="/products" aria-label="نمایش همه محصولات" className="ms-1">
+                <span className="material-symbols-outlined text-[14px]">close</span>
+              </Link>
+            </span>
+          </div>
+        ) : null}
 
         {products.length === 0 ? (
           <div className="rounded-[28px] border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-16 text-center">
-            <p className="font-headline text-headline-md text-light-on-surface">محصولی در این دسته پیدا نشد</p>
+            <p className="font-headline text-headline-md text-light-on-surface">
+              محصولی در این دسته پیدا نشد
+            </p>
             <p className="mt-1.5 font-body text-body-md text-light-on-surface-variant">
               دسته دیگری را انتخاب کنید یا همه محصولات را ببینید.
             </p>
+            <Link
+              href="/products"
+              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-light-primary px-6 py-2.5 font-label text-label-lg text-light-on-primary"
+            >
+              همه محصولات
+            </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          <section aria-label="فهرست محصولات" className="grid grid-cols-2 gap-gutter-md md:grid-cols-4 md:gap-gutter-lg">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
-          </div>
+          </section>
         )}
-      </div>
+      </main>
     </PageShell>
   );
 }
