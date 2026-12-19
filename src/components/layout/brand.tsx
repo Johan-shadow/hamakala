@@ -1,12 +1,7 @@
 import Link from 'next/link';
+import { mainLinks } from '@/lib/navigation';
 
-export const mainLinks = [
-  { href: '/', label: 'خانه' },
-  { href: '/products', label: 'محصولات' },
-  { href: '/categories', label: 'دسته‌بندی‌ها' },
-  { href: '/about', label: 'درباره ما' },
-  { href: '/tracking', label: 'پیگیری سفارش' },
-];
+export { mainLinks };
 
 export function Logo({
   size = 'md',

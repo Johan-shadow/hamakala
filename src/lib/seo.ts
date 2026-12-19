@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { Category, ProductSummary } from '@/lib/catalog/types';
+import { mainLinks } from '@/lib/navigation';
 
 export const SITE_NAME = 'هاما کالا';
 export const SITE_TITLE = 'هاما کالا | خوراکی‌های اصیل خوانسار';
@@ -100,6 +101,14 @@ export function organizationSchema(): JsonLdNode {
     alternateName: 'Hamakala',
     url: SITE_URL,
     description: SITE_DESCRIPTION,
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/images/brand/logo.png'),
+      width: 512,
+      height: 512,
+    },
+    email: 'mirshah85seyed@gmail.com',
+    telephone: '+989124527089',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'قم',
@@ -116,11 +125,25 @@ export function websiteSchema(): JsonLdNode {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: SITE_NAME,
-    alternateName: 'Hamakala',
+    alternateName: ['Hamakala', 'Hama Kala', 'هاماکالا'],
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     inLanguage: 'fa-IR',
     publisher: { '@id': `${SITE_URL}/${ORGANIZATION_ID}` },
+  };
+}
+
+export function siteNavigationSchema(): JsonLdNode {
+  return {
+    '@type': 'ItemList',
+    '@id': `${SITE_URL}/#navigation`,
+    name: 'ناوبری اصلی هاما کالا',
+    itemListElement: mainLinks.map((link, index) => ({
+      '@type': 'SiteNavigationElement',
+      position: index + 1,
+      name: link.label,
+      url: absoluteUrl(link.href),
+    })),
   };
 }
 

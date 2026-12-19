@@ -11,6 +11,7 @@ import {
   SITE_URL,
   jsonLdGraph,
   organizationSchema,
+  siteNavigationSchema,
   websiteSchema,
 } from '@/lib/seo';
 
@@ -56,6 +57,9 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: 'خرید آنلاین خوراکی و خشکبار',
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -105,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="bg-light-surface text-light-on-surface font-body antialiased selection:bg-honey/20"
         suppressHydrationWarning
       >
-        <JsonLd data={jsonLdGraph([organizationSchema(), websiteSchema()])} />
+        <JsonLd data={jsonLdGraph([organizationSchema(), websiteSchema(), siteNavigationSchema()])} />
         <Providers>{children}</Providers>
       </body>
     </html>

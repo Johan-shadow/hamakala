@@ -104,6 +104,7 @@ src/
 | `PAYMENT_SANDBOX_RESULT` | `success` یا `failed` برای شبیه‌سازی نتیجه |
 | `ALLOW_SANDBOX_PAYMENTS` | در production به‌صورت پیش‌فرض غیرفعال است |
 | `NEXT_PUBLIC_APP_URL` | نشانی کامل سایت؛ برای اعتبارسنجی same-origin و متادیتا |
+| `GOOGLE_SITE_VERIFICATION` | کد تأیید Google Search Console؛ تگ تأیید را در head اضافه می‌کند |
 | `ADMIN_PHONE` | شماره موبایل مدیر برای seed |
 
 ## موارد باقی‌مانده برای اتصال واقعی
