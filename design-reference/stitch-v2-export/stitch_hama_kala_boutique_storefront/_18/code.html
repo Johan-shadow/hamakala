@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هاما کالا — جزئیات محصول (دسکتاپ)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'honey': '#C88A2E',
+        'honey-bright': '#E0A443',
+        'sage': '#4A5D4E',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B1613',
+        'light-on-primary': '#F7F3EC',
+        'light-primary-container': '#2D2520',
+        'light-on-primary-container': '#EDE6DA',
+        'light-secondary': '#8A5A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E4C8',
+        'light-on-secondary-container': '#3D2600',
+        'light-tertiary': '#4A5D4E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F3EC',
+        'light-on-background': '#1B1613',
+        'light-surface': '#F7F3EC',
+        'light-surface-dim': '#DFD8CC',
+        'light-surface-bright': '#FAF7F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1ECE2',
+        'light-surface-container': '#EAE3D7',
+        'light-surface-container-high': '#E2D9CB',
+        'light-surface-container-highest': '#D8CEBE',
+        'light-on-surface': '#1B1613',
+        'light-surface-variant': '#E7DFD1',
+        'light-on-surface-variant': '#524942',
+        'light-outline': '#7A6F67',
+        'light-outline-variant': '#D5CBBF',
+        'light-inverse-surface': '#1B1613',
+        'light-inverse-on-surface': '#F7F3EC',
+        'light-inverse-primary': '#E0A443',
+        'dark-primary': '#E0A443',
+        'dark-on-primary': '#1B1613',
+        'dark-primary-container': '#2D2520',
+        'dark-on-primary-container': '#F7F3EC',
+        'dark-secondary': '#FFB959',
+        'dark-on-secondary': '#3D2600',
+        'dark-secondary-container': '#8A5A00',
+        'dark-on-secondary-container': '#FFF2E7',
+        'dark-tertiary': '#9BB09F',
+        'dark-on-tertiary': '#1E2A20',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14110F',
+        'dark-on-background': '#F1ECE2',
+        'dark-surface': '#14110F',
+        'dark-surface-dim': '#14110F',
+        'dark-surface-bright': '#2D2520',
+        'dark-surface-container-lowest': '#0E0C0A',
+        'dark-surface-container-low': '#1B1613',
+        'dark-surface-container': '#231D19',
+        'dark-surface-container-high': '#2D2520',
+        'dark-surface-container-highest': '#382F29',
+        'dark-on-surface': '#F1ECE2',
+        'dark-surface-variant': '#382F29',
+        'dark-on-surface-variant': '#C9BFB4',
+        'dark-outline': '#9A8E84',
+        'dark-outline-variant': '#3D342E',
+        'dark-inverse-surface': '#F1ECE2',
+        'dark-inverse-on-surface': '#1B1613',
+        'dark-inverse-primary': '#8A5A00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'headline': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&amp;family=Vazirmatn:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-honey/20">
+
+  <div class="w-full max-w-6xl mx-auto min-h-[1024px] flex flex-col px-gutter-xl pt-gutter-lg pb-gutter-xl gap-gutter-xl bg-light-surface-container-lowest my-6 rounded-3xl shadow-sm border border-light-outline-variant/50" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Top Navigation Header -->
+    <header class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/50 pb-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#products" data-component-id="button-icon-back" data-component-type="button" data-component-variant="icon" aria-label="بازگشت به محصولات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/90 backdrop-blur-sm border border-light-outline-variant/50 text-light-on-surface hover:border-honey shadow-sm transition-all active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </a>
+        <a href="#home" class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-honey inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">هاما کالا</span>
+        </a>
+      </div>
+
+      <nav aria-label="ناوبری دسکتاپ" class="flex items-center gap-gutter-xl">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">خانه</a>
+        <a href="#products" class="font-label text-label-lg text-light-primary border-b-2 border-honey pb-1">محصولات</a>
+        <a href="#categories" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">دسته‌بندی‌ها</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">درباره ما</a>
+        <a href="#tracking" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">پیگیری سفارش</a>
+      </nav>
+
+      <a href="#cart" data-component-id="button-icon-floating" data-component-type="button" data-component-variant="icon" aria-label="سبد خرید، ۲ کالا" class="inline-flex items-center justify-center gap-2 min-w-10 h-11 px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface hover:border-honey transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">سبد خرید</span>
+        <span data-design-text-token="label-sm" class="min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">۲</span>
+      </a>
+    </header>
+
+    <!-- Desktop 12-Column Asymmetric Product Stage -->
+    <div class="grid grid-cols-12 gap-gutter-xl items-start flex-1">
+      <!-- Gallery Stage (7 cols) -->
+      <div class="col-span-7 flex gap-gutter-md">
+        <div id="thumb-list" class="flex flex-col gap-3 shrink-0">
+          <button type="button" onclick="switchThumb(0)" aria-label="تصویر اول محصول" id="thumb-0" class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-light-primary bg-light-surface-container-lowest shadow-sm transition-all">
+            <img src="images/image_1.png" alt class="w-full h-full object-cover">
+          </button>
+          <button type="button" onclick="switchThumb(1)" aria-label="تصویر دوم محصول" id="thumb-1" class="w-20 h-20 rounded-2xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest opacity-80 hover:opacity-100 shadow-sm transition-all">
+            <img src="images/image_2.png" alt class="w-full h-full object-cover">
+          </button>
+          <button type="button" onclick="switchThumb(2)" aria-label="تصویر سوم محصول" id="thumb-2" class="w-20 h-20 rounded-2xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest opacity-80 hover:opacity-100 shadow-sm transition-all">
+            <img src="images/image_3.png" alt class="w-full h-full object-cover">
+          </button>
+        </div>
+        <div class="flex-1 aspect-square rounded-3xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant/40">
+          <img id="main-product-img" src="images/image_1.png" alt="عسل گون انگبین هاما کالا" class="w-full h-full object-cover transition-opacity duration-300">
+        </div>
+      </div>
+
+      <!-- Product Details & Controls (5 cols) -->
+      <main class="col-span-5 flex flex-col gap-gutter-md pt-1">
+        <!-- Quick Product Preview Switcher -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="انتخاب محصول برای مشاهده جزئیات">
+          <button type="button" onclick="selectProduct(&#39;asal_gavan&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">عسل گون انگبین</button>
+          <button type="button" onclick="selectProduct(&#39;asal_giyah&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">عسل چند گیاه</button>
+          <button type="button" onclick="selectProduct(&#39;nonkhan&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">نان خوانساری</button>
+          <button type="button" onclick="selectProduct(&#39;gerdo_sefid&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">مغز گردو سفید</button>
+          <button type="button" onclick="selectProduct(&#39;gerdo_mamoli&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">مغز گردو معمولی</button>
+          <button type="button" onclick="selectProduct(&#39;gerdo_khor&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">مغز گردو خورشتی</button>
+          <button type="button" onclick="selectProduct(&#39;badam&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">مغز بادام</button>
+          <button type="button" onclick="selectProduct(&#39;keshmesh_aftabi&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">کشمش آفتابی</button>
+          <button type="button" onclick="selectProduct(&#39;keshmesh_saye&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">کشمش سایه خشک</button>
+          <button type="button" onclick="selectProduct(&#39;alo&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">آلو خورشتی</button>
+          <button type="button" onclick="selectProduct(&#39;zardalo&#39;, this)" class="prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">برگه زردآلو</button>
+        </div>
+
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span id="product-category" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">عسل</span>
+            <h1 id="product-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">عسل گون انگبین</h1>
+          </div>
+          <p id="product-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums shrink-0">۱,۲۰۰,۰۰۰ تومان</p>
+        </div>
+
+        <p id="product-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+          عسل گون انگبین طبیعی و ارگانیک خوانسار، حرارت‌ندیده و خالص با قند پایین؛ گزینه‌ای مناسب برای بیماران دیابتی و مصرف روزانه.
+        </p>
+
+        <!-- Dynamic Variant Selector (Shown for نان خوانساری) -->
+        <div id="variant-box" class="hidden flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">انتخاب بسته‌بندی</span>
+          <div role="radiogroup" aria-label="انتخاب بسته نان خوانساری" class="grid grid-cols-2 gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 p-1">
+            <button id="var-14" type="button" onclick="selectNonkhan(14)" aria-pressed="true" class="py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-all">بسته ۱۴ تایی</button>
+            <button id="var-60" type="button" onclick="selectNonkhan(60)" aria-pressed="false" class="py-2.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-all">بسته ۶۰ تایی</button>
+          </div>
+        </div>
+
+        <!-- 2-Column Spec Pills -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-2xl bg-light-surface-container-low/75 border border-light-outline-variant/40 p-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">وزن / تعداد</span>
+            <span id="spec-weight" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">۱۰۰۰ گرم</span>
+          </div>
+          <div class="rounded-2xl bg-light-surface-container-low/75 border border-light-outline-variant/40 p-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">نوع بسته‌بندی</span>
+            <span id="spec-pack" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ظرف شیشه‌ای</span>
+          </div>
+        </div>
+
+        <!-- Storage Tip -->
+        <div class="rounded-2xl bg-light-surface-container-low/75 border border-honey/30 px-gutter-md py-3 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">inventory_2</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-light-primary font-semibold">شرایط نگهداری</span>
+            <p id="spec-storage" class="font-body text-body-md text-light-on-surface-variant leading-relaxed">در داخل کابینت نگهداری شود؛ در جای خیلی خنک یا زیر نور آفتاب قرار نگیرد.</p>
+          </div>
+        </div>
+
+        <!-- Quantity & Primary CTA -->
+        <div class="flex flex-col gap-gutter-md pt-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">تعداد</span>
+            <div role="group" aria-label="تعداد" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant/60 p-1">
+              <button type="button" onclick="updateQty(-1)" aria-label="کاهش تعداد" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/40 text-light-on-surface hover:border-honey transition-all active:scale-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="qty-val" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface min-w-7 text-center tabular-nums">۱</span>
+              <button type="button" onclick="updateQty(1)" aria-label="افزایش تعداد" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/40 text-light-on-surface hover:border-honey transition-all active:scale-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.querySelector(&#39;#cta-text&#39;).textContent=&#39;به سبد خرید اضافه شد&#39;" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-14 px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-all active:scale-[0.99] shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span id="cta-text" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">افزودن به سبد خرید · ۱,۲۰۰,۰۰۰ تومان</span>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Related Products Section -->
+    <section aria-label="محصولات مرتبط" class="border-t border-light-outline-variant/50 pt-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">محصولات مرتبط</h2>
+        <span id="related-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">محصولات هم‌دسته · عسل</span>
+      </div>
+      <div id="related-grid" class="grid grid-cols-4 gap-gutter-lg"></div>
+    </section>
+  </div>
+
+  <script data-stitch-original-script="68481d62b680a523===../../images/asalghavan_studio.jpg|||8410d136bcd2c7e5===../../images/asalghavan_gallery_02.jpg|||3230a28552a45c54===../../images/asalghavan_gallery_03.jpg|||1f6fff2cd433e3aa===../../images/asalxgiyah_studio.jpg|||864bc7f9c9696fda===../../images/asalxgiyah_gallery_02.jpg|||54aabcd4bcce1ad4===../../images/asalxgiyah_gallery_03.jpg|||2d98a539d2d198a7===../../images/nonkhan_studio.jpg|||ded24069ff2a2626===../../images/nonkhan_gallery_02.jpg|||3293af90e7ceba8e===../../images/nonkhan_gallery_03.jpg|||29114e61dbf62c4e===../../images/nonkhan_gallery_04.jpg|||3c76e2b6bf90438e===../../images/maqzgerdo_sefid_studio.jpg|||279478d813ba70a5===../../images/maqzgerdo_sefid_gallery_02.jpg|||08734528099993f0===../../images/maqzgerdo_sefid_gallery_03.jpg|||aa00ca10bff5159a===../../images/maqzegerdomamoli_studio.jpg|||2155efe1a9148f93===../../images/maqzegerdomamoli_gallery_02.jpg|||7cf3a50fa8147608===../../images/maqzegerdomamoli_gallery_03.jpg|||2a97a51a287f8090===../../images/maqzgerdokhor_studio.jpg|||0b11cbfc46aa82f9===../../images/maqzgerdokhor_gallery_02.jpg|||7220aa0f8270d729===../../images/maqzgerdokhor_gallery_03.jpg|||da413d301f1bdb84===../../images/maqzbadam_studio.jpg|||7bd10dc3e0c4ad19===../../images/maqzbadam_gallery_02.jpg|||0de32d346d9401ae===../../images/maqzbadam_gallery_03.jpg|||50bc885a8f0ca084===../../images/keshmesh_aftabi_studio.jpg|||eb7a713b050d164a===../../images/keshmesh_aftabi_gallery_02.jpg|||0323bfc267edd02f===../../images/keshmesh_aftabi_gallery_03.jpg|||eea9c61f22b6f580===../../images/keshmesh_sayekhoshk_studio.jpg|||e65ae13d2f5b060a===../../images/keshmesh_sayekhoshk_gallery_02.jpg|||bfbf5b43b72303a9===../../images/keshmesh_sayekhoshk_gallery_03.jpg|||ae3f1ede26566318===../../images/alokhor_studio.jpg|||468421056032c557===../../images/alokhor_gallery_02.jpg|||068fc2935d10292d===../../images/alokhor_gallery_03.jpg|||d745b38115d5546d===../../images/bargzardalo_studio.jpg|||d1591e45eb42d5fd===../../images/bargzardalo_gallery_02.jpg|||b45469b891794344===../../images/bargzardalo_gallery_03.jpg">
+    const catalog = {
+      asal_gavan: {
+        cat: 'عسل',
+        title: 'عسل گون انگبین',
+        price: 1200000,
+        weight: '۱۰۰۰ گرم',
+        pack: 'ظرف شیشه‌ای',
+        desc: 'عسل گون انگبین طبیعی و ارگانیک خوانسار، حرارت‌ندیده و خالص با قند پایین؛ گزینه‌ای مناسب برای بیماران دیابتی و مصرف روزانه.',
+        storage: 'در داخل کابینت نگهداری شود؛ در جای خیلی خنک یا زیر نور آفتاب قرار نگیرد.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrBa79Y34day5BbnouGhRUeOOMkM-7dgFDLXah-UOeoUm4HhlMinxn2ipeMQNKLm7IzyKyYS8VSghGxT40nytFteZrkhfcGPdneBuntCj0M3-JDwPOo5O-uaSc31w1k-aIu8ZtmVGjWGFFwm9qn0jHpb62yKXmDHlHs7vRAIbEP6LeLatU9dtcrlzRHBCXM2MIb0YGxxp4i_H7K4ZTBVtN2-RtUK4-zMLcKD_4Frf9lLpvIYhy-bunyomeVT', 'https://lh3.googleusercontent.com/aida/ALJJyrBZ1bJRU_pCoqaCtt5QX6ehrQuSUlb0QUTlDB7lU58_mhAJMzFngW4mdGRuOU9aWahi2eVrVdrjIgrbWBLORzypQhYDoDaqEOYKqLMPl5lhZG5K7IIxbaG26HTZDMgOII9YMjtSsvZh4-E9MliuYoGSNErP79pfYahS1lwBtfbU0ZOyOqS6ijwyfEgAG__v2hy8hvCYboL3GpoyB2Kvg2JqkFBmdhLZ8FXEYlEmolvCIsvPOrJ1ihy7Q15MIhsSk1Y', 'https://lh3.googleusercontent.com/aida/ALJJyrBLfs0uZKZ8XXxFS1SlhOBLOxfbGoyp2G_xo3uMNElAPXLGt9vSND9jj92fBGRYlgD20Cem4wcQhWvsD5nvtFkWyfzYjh__FLhRlG6qZggg538eblV7rsqGa--HYYv1Kgmwym4XutehuUCn2hMoVhLHwjfIf4fipXqilZvEslAmPy0NXRA2H7TnjVIiCbyd5WjVEQRXMfcGEAMP9ulR_iar02ZoHVj4XD1mCfXVc1XskoxPcUA5_C-5fijp0NldKyo']
+      },
+      asal_giyah: {
+        cat: 'عسل',
+        title: 'عسل چند گیاه',
+        price: 700000,
+        weight: '۱۰۰۰ گرم',
+        pack: 'ظرف یک کیلویی',
+        desc: 'عسل چند گیاه کوهستانی خوانسار؛ کمک به درمان گلودرد و سرماخوردگی، دفع سموم بدن، تامین انرژی طبیعی و تقویت سیستم ایمنی.',
+        storage: 'در داخل کابینت نگهداری شود؛ دور از نور مستقیم خورشید و رطوبت.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrC5LbTEvmwzjjd_Q6sKPtOsPl8BcIrwx_AwCx5m7yHTgxZaM9nABtZBYy3VZBi1e22sHXCfUZAF4iBXGxIrO0FIu6yy3cRjU_hiFmXJeEs5YzFiei_rALnUZPhXbQVSQiyVM0ABxwJUVcsmI4ZAr32n4rwQ_Cr9Wuq9nnbabtpb5GjK233mtwrtk6pFRjLSUYqyby0YTPxR_vqZVLdEgPhEqXkrwIM-ukbsfyOfFeuG9xCXSfe9czgdd-1vEw', 'https://lh3.googleusercontent.com/aida/ALJJyrB6nvQqyC0now_W0GzrU6tZliVUoObdRe8w9p_YD2RzUzA0wZCJHO4C0LezT5PVkn34_mh7MOroV5SNw1ngACLFn3LtDndQdHY8tVc_5ZEtAwEkMu2X2QYrClFKOfpkf3vQaT4EAyhPpT6Lnd6VHBgUa9hZjtdBP2o61rO6YiSWBMH8BtadNJh8HvhssaNEZR0eJCNeJ55kJh090PSGTfzpNI_8LswdkgcFqfkLqmTYwV1h1QPVtPR80nSrZekczW8', 'https://lh3.googleusercontent.com/aida/ALJJyrAPdnsqLn7GOSgf22DdJxY0j3DDTsfOGmY-wlSrHWXWsXQRP8ykBaBXkIcnyBNymVCMqrpgBXgVRyHkX4La_yu_LSSZ54wc_4fFxUSeF0Zvgvqlh33XHk8r4M08bsuVE_6c7wc2FrHiR54GPyPD3YLHJspTq77-fIATJhQb3kTnb5UoR7QwyT2-dUSFBR2gFzT_L4kFLeYgBDE45Uew9JLS8pqwT1jeSBjBkIHphy6hyGgI86YRyO7nRkK_8gI8VQ']
+      },
+      nonkhan: {
+        cat: 'نان خوانساری',
+        title: 'نان خوانساری',
+        price: 370000,
+        weight: 'بسته ۱۴ تایی',
+        pack: 'تکی پلاستیک شفاف · سیب سلامت',
+        desc: 'پخت سنتی خوانسار با آرد گندم، روغن، زعفران، گلاب و شکر؛ بسته‌بندی بهداشتی تکی با نشان سیب سلامت.',
+        storage: 'در جای خشک و خنک و در بسته دربسته نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrBYUbCTCHWfheTYBv1h1KMP58meRibevzSqtFnooSSqSlhcIHNuLas76H7eYDpSjSLpeATSAb1JdRH2bLf8KNwG4WnOABuzYGA6CRh7ECi1hxQx3fHS6pxoNJd1YoQZqJzalgD2XU47qYLjDbpTqOS-g_I7kHEmx5sQLXD14ezBdjJ4Wxzq2CfBOrb_TagBb0hevP7LJacaKNa3e4nCOMHVmbyaCLUUQn_AAyyMrNEs-TwIAg_1TbTbfg', 'https://lh3.googleusercontent.com/aida/ALJJyrDc7lEmH7T-6nmxmmOiugT4_RHtBjCXAoBPlBvGhWZiD2CtxwMq7kRfBTDfhQ6JJOYqpz3tDqcen-Q06i8S_bbRpdJzsSN-IROJeogBjdd3NS_poPh4JqTZ0sBuUnYe8U1yZXPsQkGek38qsVWbF5_M09Pl_U8J3AvXrkLBrqcI7q20WF5UWSsMEweBcZh7s8ZgMPBH_Ktf1D0ctZ1Syw6KFK12bm1TEDaCtzzPQMYXP06dY4QWfBlOr7hR-Y0', 'https://lh3.googleusercontent.com/aida/ALJJyrAAhBcikb3n6NOhlkNmOfOLb7ZOZBgAg8QpF4AyDYAVbYkXS4cYR8HsxOajVhhEPlupDOUR3rCLcMbVVxRqNeWetgo8tvF10ye39UhzexgZEn0_75YFbVAgUxklpnnzf2slZwyijn0D2UOLKMBoMHGmjlAverGqaq_nMf_zMGz27Cu6_l782Bil9JUr4_F1ejLUtVrLbgLuoqNx2hJwQ8Z09uVvYIrzVkS03zZTLwFu09I70bsluK_ai2liJ98', 'https://lh3.googleusercontent.com/aida/ALJJyrDbWSfZosbaLoQ-6Zw7ylynYaISz7vfWnHFX0OWi5nM7V6wtfebv3uRQWrKKajTrx1OOkOcr8WRBK7kOOkB4KtvByH0_yxxg4x48UJZoK1mwTrx2Ywr_uAufdH6x4pAtIilIFU63FhbcmomEV7ITfr1a9z5kz7pv01xSy9dexlNTcETGteXJIBoYu6-X5OWe-65F2m49ruWfRor_chvx-4KWsPNJKwa54CLZ5Irj1QHEpZTsY3xeU9bnrpVsRw'],
+        hasVariants: true
+      },
+      gerdo_sefid: {
+        cat: 'مغز گردو',
+        title: 'مغز گردو سفید',
+        price: 1350000,
+        weight: '۵۰۰ گرم',
+        pack: 'نایلون شفاف',
+        desc: 'مغز گردو سفید امساله خوانسار، چرب، خوش‌طعم و ترد با کیفیت ممتاز؛ مناسب صبحانه و پذیرایی.',
+        storage: 'برای حفظ تازگی و رنگ روشن، در جای خنک یا یخچال نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrAzIlYZ5vrHQEb6syo3w4Xt1eT5FUnSBOZeipvlB0HjBt9OuJ4eXZeRVcGuT5x3w18jW_-x_PFAWfz_36Q2ch01ZqniEbYLv_0crVWRMtP_9EWSv2ODbnM7z_Lu0AhkYsItjVm-trngAd3mw4zXDBUgDAieWl_9nUdS7OK1CTTtiN3pPSO0iscTZAStb-TE0LJvpTXL5Az643AWftTcBcpZXxxynpGRUUiZb51sJOSaU2krKFjBUtL_8ZhOMzi17R8h', 'https://lh3.googleusercontent.com/aida/ALJJyrAShht5SHV078WfLrakin9nYCQyiE3G8O0lgiDUfn6SG5TDJhSvvm7yMDgXkd3jJFNldN4Px-yOjxKlm38rHVWUdxgoBkFfp9IZ6zZTcdm-V1IBfqJ-C5MvvDhH4GpQ_M_wj7n5T2QDsVqeA8sKX3zCOHHrUd1f_tioMo1aX5yfpJQ7d-VXTxqp-b3hXX3vXKzC6IAhq5Ba6tSoqjgeke07CZ4hUwmvA0Nvm_pwnPrrmCIzBtIbN59We6L_0GAbOCqY2PjdBw', 'https://lh3.googleusercontent.com/aida/ALJJyrA7k-3jDFWvtrKxWw1ofQBqgkulWTh0Us71eD2b4onEfQaGUWjb1HZctq4JDscWf5s2wb2Q-R2om2Jwn-iwVAez-YxU5IFTomyUTZ-bkyTZDtEH8wc8wUfOU6LdaJCQcVhnidn-fZetx6pf0_gxo5U_k4fjv6RTyTkFXJQ0y30FxDAeooW1n7idFHu-lWd1EDhazEuOVAihfkh2tMtjTiQRDxFEKkTiUTUdJrFvi8Skrq9QKabFNfaXtiYNM7NmxiRASEwPpg']
+      },
+      gerdo_mamoli: {
+        cat: 'مغز گردو',
+        title: 'مغز گردو معمولی',
+        price: 1040000,
+        weight: '۵۰۰ گرم',
+        pack: 'کیسه پلاستیکی براق',
+        desc: 'مغز گردو شکری خوانسار محصول ۱۴۰۵؛ خوش‌عطر، پرمغز و مناسب مصرف روزانه.',
+        storage: 'در جای خنک و خشک یا داخل یخچال نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrD2l43Q3zYudYITxu-1m0C118G8qP6JhQ4mrVl791wmd1eygY5UmDjXwUskNhTB8RAGgrAbPE_FSIiByyG2h4xiCCyp4WPJnxqs_y9aeW5bmbaMU9RLwrgDEs6BvVMbsM05LpriRjFdrFVil6SnNEvs-CM7TSNW2tMv6rWrhU5mZdnk5wzkXmRdvS7d2BQvVIMNbgIMQ09WgDG9Oi5V3b4qNpZz7t_p9uC9daJ64bOYkH7VuQy2vMlNi9Oub0VnZyo36w', 'https://lh3.googleusercontent.com/aida/ALJJyrCDdYi4oAAk4rKFFy0YetydSAhBGBdy9j3M9aJCQVmJZse1D2mzDKooYagICjVCjFYArycgZyhnS15gzy0D52TmOWmcIhE7FwJSABEsTpk8wwPzaQQjcaKpAcU0p_fYCs6exQm_e3zE_RClZ055qwJ2ubAHksdM67C_sUk03iMw9EqZGDbCehyKL2Z02YLIH2M3971597l-8fsUq4UNVEOHLNZacKM6Arkh9wnvTGXuN9Dc5_Cvb2I7nPdExvG-AKX2Yn1vxw', 'https://lh3.googleusercontent.com/aida/ALJJyrAaNo4f6ctdEuwsLjhNeHU64tnwBRXG54nCs6-XT7nmXvXPv7DW1Tw1Y2SzIVamtH6BDxE0ldEaOsLd5QChHwnp5vOsxQn3h4BRtZx0jsaSOtv3AE5GE37iPqum1AYXSGDY4tsMadhDeTOLkgteDlYPH3ybVSzKYgEpK6cOUMHlFA0FX49ToqL8LeM6BeqL5gjMHdmdxA0G2pbEXleDkbZWjacmJOqHfQspGxCoYcs0evJj_RjJlAqxKZ5a1IRUAXotCP3MVNs']
+      },
+      gerdo_khor: {
+        cat: 'مغز گردو',
+        title: 'مغز گردو خورشتی',
+        price: 700000,
+        weight: '۵۰۰ گرم',
+        pack: 'نایلون شفاف',
+        desc: 'مغز گردوی تازه از پوست جداشده خوانسار، سرشار از روغن طبیعی و ایده‌آل برای فسنجان و خورشت‌ها.',
+        storage: 'در جای خنک یا یخچال نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrAJFzHeKtGBpCYkVcYMwerIHEOUYpS-0cVc8YOSQQkLgxXewE3esx2RiyZTk7kOJ1vhAUNML1qvoqRjp1UT62hActSp0WwbNqdORCcNsT0oFg-37i5PIioN5eU-KiJofDX1feUOAN3t6WdvqJSEgK4ldqdnDzblpcitaXjx83fYf18OUWe5FfZWqoZhV0m6jz5eYTkqpUwR7u0mwdPZHaSZwSTEzrU9u3aukwdPAgMQlu1XtEHUS_TJ4rlIAnn1cQ', 'https://lh3.googleusercontent.com/aida/ALJJyrBp8JU_1b8bOjwQFbKWXbV7Yp5FEIVc-B65GiaYAT_1MXjqjKW-58GnKeAdLGD1NjawCLUwT0j4R9vXWHwnv4heb-rW_K9jO7na1SQYYEW9DnF-8Pa5_D5KrS2Nfd511c5Wl0mh3qzveh3Ldn3Pjn14LhzcGGI9l0WVccz3VOtIX0HVqqnHyMOoNTbtycNXo48wLSTxQlpHX3lGPDO_iSdf_AIB1xurEHWZlWRfXlhLT0FCAgNAt4HDPWSCbJEPCC0K2CQ', 'https://lh3.googleusercontent.com/aida/ALJJyrBTzBXbBB7EKLWRtwWbO8186UFurqzJaCwW66cZVVDgzj-IxJXaYCjs1Yo7E_8CWlecDdqHaIbg9gNKwK80d7CoiZlK9O0f3pp035-XIJCuWV8mYxt32SSdyv9J8jF92_zof4Ab2BHFsuGuP_80F8X7M-gGmWUrv3VnhbszX_m697JfLR3FD_hc1DAAXnKp-UuOqoEzjaC4sa40T-hCrSIlw26qWB7uAHhu1zVj40TJMh5ckw5NnjXQLXuQHxtawdJeUA']
+      },
+      badam: {
+        cat: 'مغز بادام',
+        title: 'مغز بادام',
+        price: 1750000,
+        weight: '۵۰۰ گرم',
+        pack: 'نایلون شفاف',
+        desc: 'مغز بادام سنگی خوانسار محصول ۱۴۰۵؛ سرشار از ویتامین E، آنتی‌اکسیدان، پروتئین و فیبر طبیعی.',
+        storage: 'در جای خشک و خنک یا یخچال نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrAMNhuPpN9JUcmBnwSdcFAeiI92xnBIEUzmMlfEHnK1Mx9_tY7qSy5I9KadZgfWhgzFWj7eXgP-O89e1vQ1KG5OvgxdhwPkOT2WJN3dNk_nJJUL5mXfpd8Auh--WWYHv7b5cuVol7C6_vL5V8QnRdQPzgFX-pH3l440vZwciG5wCg1ij5A2Ei90F4py-iSKkBw2kl20VCUKso0UgQT_p3ex4CU7hF1KcaYLN3XJbpdoTSGJZgnjjI2mf2UN', 'https://lh3.googleusercontent.com/aida/ALJJyrDbQ41QOjl8YbN51CuEnzeWZP1uqDaOcJqEbi7Zh_tdML6JnZsnbQ3wQcG_X0Rhv8Ij7fUK-AbKMdH4ihWfdp_HtoYhbI32WOXW2BBQw6-FJehDc_t9EXHFd9Sn5J0q2syWOqfy4RrupVHpeF6YIumtZI3DaSt3vSQcO1tklR-WxON5aFaChVAH3jlG5Ud9AmwiXEIT5NKFjtprB22ioTn9HAHT_6HuXgdsEKWw4fFcxErHsrEPLpRyTiK4edGy', 'https://lh3.googleusercontent.com/aida/ALJJyrDiICFuiSAWL9l2zWrV8Mc8kdqbWih5CYQpTLut90ogxwd3kegkfPvo9e3bU7bgmYdf_Dpqryo3czSzq4Yu7hDzwdH3KezCP8oq_YiaGI9Byh7IpqCegrIjIVZrha0ksQl_NK6YzSiH-rQrzTf30yAOATx9LLvaymvBPAUtPuZI1HTCBdNi6qCR75tX7niJftw0kWMmqPLhvSBG1bJ0Dby2PsTOzhVam70B0olodVBIlk0D06mdQFjG-j1cld_ElA']
+      },
+      keshmesh_aftabi: {
+        cat: 'کشمش',
+        title: 'کشمش آفتابی',
+        price: 680000,
+        weight: '۱۰۰۰ گرم',
+        pack: 'کیسه پلاستیکی براق',
+        desc: 'کشمش آفتاب‌خشک خوانسار، تمیز، شیرین و بدون مواد افزودنی.',
+        storage: 'در جای خنک یا یخچال نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrBphydgSZd5vNC_BQD6mkFSDACf1wIetUDBkzBPXU1-WAC308bg7C1Jan-2wu6eKQXodyQID4s5jb7JAGakbvqoDzIcBkJ9euKTPP3wKf0nQRhtsgGsmP5PFjmFV4Okdmb8QM6y3h0f_ZeUAkQ12ixWa4TQbxBCfgO6H0oy2C_nM5oDsD47M3QOQnzEhPVVPdReEOaJMdIAe82iac6hhYdlb9ztyFw1JrjsB482l8YU-T1kYLTtzfIG0MmyabLPH082', 'https://lh3.googleusercontent.com/aida/ALJJyrCEZC0UHRZb0HNdntWh1D8K_kOeFHpe3-BZRFKeArYhzOP0utvcU5W9g240oRgPFvqiOpdHmEAcpjN47Z99LdTuLAHlwfcIVk0lC2Q7NZmoaaeVwEhUSqpm1vws-U2Pk1LR7o7DYM3YSoE3YPrDNyiyqRFqUpNn5PNEW0jQbaMAODWXYjqCkR0wEU1D9mHajhZ_a4iTyI9IKE1vCm0JgS94QHuyKyQ-nRWsy_yk8IFo9sK4nNTNrT-pAmET_pXTpeh72gXwdg', 'https://lh3.googleusercontent.com/aida/ALJJyrA5n9GwXV9bdQ_pEBdmFDqcAZqWdceFrnKKfhABP79j52D-TgmrKlnL1dRGZcKBQkgGuWF-8LcaoBeBs6Gbgz91ptr63TDTrveV6VQ9Mn6rKcFZhCJ0Q8sUSGnKdsJwR323EqYsr-9SYq-HklBFcUjpY-mv1LJVq4G3wsKQP4yTXFnRU-Fmoj_O_eiDrvYP3GqMgN-lFD9V8foos37Qz92qGnESvo8DNWh8lGM2xXa7d8KWKxj9A4hw2OCCQwuKL7TJpABShw']
+      },
+      keshmesh_saye: {
+        cat: 'کشمش',
+        title: 'کشمش سایه خشک',
+        price: 950000,
+        weight: '۵۰۰ گرم',
+        pack: 'کیسه پلاستیکی براق',
+        desc: 'کشمش سایه‌خشک خوش‌رنگ خوانسار، تمیز، شیرین و لطیف.',
+        storage: 'در جای خنک یا یخچال نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrB-M6qm7o_Qe_X9jLWvW7Gv2rcGsd9PkLGRicHs8JHq-nvkiqH-RTpzpZbi7H2AYgFdTNZuGLKgTFjMzZBdof9xeGQSfMVrDc9j6vBoEZQ0ePfAFibHrdTR7CMdf9OXhy4OrjAiiMdVvBV28hVMn8dfr75XcPYrfdIBQHFPLpsfK6K4uyaEVI1oDxFvzLW829U3NJvjYvUC_qt11ELrXs674RC2J-uSh0zml046sIWZFNPbkxVhq2Nu8guVjbRLd5fXXDOXKw', 'https://lh3.googleusercontent.com/aida/ALJJyrBQVyyJSq1ERC0VNAZam_4LcTzzVjMtiKO0qBup48Hd2RYizcFwj0UKoMTgqp5aB_M4Ub6-G-9WvI02pB5XlGx4g3bxWwK_x9AGnPIqkijw2bzDv5Tj54tG3S0tUj3TmSNHbVPVb_PmgqbzcK5cvXqbfya_jHxTRfGmwWixCTib7sPhD3SLhdnJrCfAnqZlS7qY7Daj_bhcIPCJ5sxboO5rO61KPygxcpENv0PmPKInDjPZj9ycyZ_sNEqaMKQM5QHLlMMxiT2T80Xs', 'https://lh3.googleusercontent.com/aida/ALJJyrDm5u6aiNm6o3o8IC-5t7TCGmiwqydeEVjlRTsPD8Vi7s7rcl1YXLIjJdSzDorqD215_PxMjmzMmbyMpKzUDs5QNItlJYcK7MJxwM6JzPwT5uq0nbS8wN4Wv1DR_mJ5Taclo_N5CwhTRhLegr6HnFOqcTD0w1FOv4wIS121_iuv15FijyYocOz4vGzHci9lb4hqRXyH7B5Kd4GQjVHb9E3v6o_jOoSfu06xooCVvKH7obtFbOkRSC638viQsDFS7oeRV74M-ksIPq9P']
+      },
+      alo: {
+        cat: 'آلوی خوانسار',
+        title: 'آلو خورشتی',
+        price: 700000,
+        weight: '۱۰۰۰ گرم',
+        pack: 'کیسه پلاستیکی',
+        desc: 'آلوشور خورشتی امساله خوانسار، تازه، نرم و ارگانیک با طعم ملس اصیل.',
+        storage: 'در جای خنک یا یخچال نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrCjiwgbEvTP7NTujiQG0T2SKmVmP35W4ulzN7jPe_Jk1LsxwU5LUtspZW1N_XCS4rDiHkDITuSqJSBLwuMefzfL0kLCSfOCc14RpfzOCpSH2EbS98KYES3S5JuwKdCBFFUZqB4VmjXTmUIiSkYII9M6ULoXEVItUZs3OafF2HgOvnK0fJTK_BV-stN4Y13KCClOoFlHz1iraM5bUNUSfHMiOY2gDf0F1pFVozrDaf5mW9UDZN2R63Cw', 'https://lh3.googleusercontent.com/aida/ALJJyrDq_16VLlxOujmQGtXN2K3j6ep_P4YYACoSXiZLfNFeOwNtPRSTbphdmbxqdvIZbhpUBsK2Oo0aUqC8wIG2jE527DL341KdxioLfB5mA6nmKMgKcqRIANdhrk2GF0usXxusw11m3hxIaF8DMdOrN1VZt6u9AUKekzyzHDFrpmm_ACa5mxPou8IQASlnRhcyK_sTuZFgyJnbMF9V1DCqhOo6zLY3Jb5-ANBUGdZPOB-r9KeYXf5aVmn1WZZ_n34', 'https://lh3.googleusercontent.com/aida/ALJJyrCC_IAUwSlXE_bBOcNmZCriNpWJvZJz19nxB9HBjqx3cIHlbCGaOPVpLr3hEjuoVWiwX1Zbkk2uGOwWy07Rsqzov1uQAOtBELPfac_uU7CFnj0i17OmJ5K5QkAODSIfRGuIRwwC1pJdoB-EIRbv5bFw1r9cVm6o5YWBpNSCLS3ubCq48rg5IfRSKlF39OOtMLmc37QvWV3bEAiv9FLDha3AjKpm0YxrrvZGom7AupB-5Y5JkJIzflU1wAG6thQ']
+      },
+      zardalo: {
+        cat: 'برگه زردآلو',
+        title: 'برگه زردآلو',
+        price: 850000,
+        weight: '۵۰۰ گرم',
+        pack: 'کیسه پلاستیکی',
+        desc: 'برگه زردآلوی امساله، تازه و نرم درجه یک، بدون تیزاب و کاملاً ارگانیک.',
+        storage: 'در جای خشک و خنک و ترجیحاً در یخچال نگهداری شود.',
+        imgs: ['https://lh3.googleusercontent.com/aida/ALJJyrBlE1GJO3gpxmI2YdR0A9Ln4nInhOWlhJdfQBBcTYDDtCGwhKF6tjzfQz4WZ3l_TcDMP4BlhEvDv7YMQOK_T2egl1wMuicT_3dpcJ5wZxcGV0npW9zuWrspM6YhdFfOaHHKwM5s-eAnIaSqFvvk5Bo9WSghpOXRhw0XzBzxwWZ3KRMrb2DW1FHOQ8FAdVGDDtXCDki4A3QJAYBcRFJeTw_TaaWZnCXtwx4eHH304eAh_oKnQgV5S35tltE6IEI', 'https://lh3.googleusercontent.com/aida/ALJJyrBA5Nm6is8GeRzuGVKhzfGkNNcPwDGVv4XxFcpsmj5tCoPqsw5aAbnFWU7sz4arehtnc9Adcn8IBgSSHPvryNMvHYzH5xshUq49DIC7RreuVf0Clm4fSghLgq7bzqMYepGHtB2QwJGBwzv-xvRurGongt1pscE17qzyF0kMqrzN_w6aOmX3mAvB3AHJq3ScHpXu61xvZ_QaBM2c32_0500Wwizs51rMqhy5eHnizSBnwTZQBwEfBH56j5oh4czRT7Jg', 'https://lh3.googleusercontent.com/aida/ALJJyrAgeQ9E6cvQCgnML6ZbxaJ2nv2hvDLSAYGjU85y1SMCqie1iy06hoiKBVZKtT6OMThFhQfzFaybvHp3B-qw2PVZ3FyKLaTG-g5XDrDOlDtDEFCKLgWuuGeP10_etaDs_di7J8VMoXZge89fZSfJotNNS-VAVymEEzJDz-_4hrXS3GcrLn8wwnMEaE1hxMHIFazQMZ7wUAgZHWOl_oEYJkd7IUGPHEB7mSk8oKsqmNN_v8f6F7bavZcef9y8gn5oMU0']
+      }
+    };
+
+    let currentImgs = catalog.asal_gavan.imgs;
+    let qty = 1;
+    let unitPrice = catalog.asal_gavan.price;
+    const toFa = n => n.toLocaleString('fa-IR');
+
+    function renderThumbs() {
+      const list = document.getElementById('thumb-list');
+      list.innerHTML = currentImgs.map((src, i) => `
+        <button type="button" onclick="switchThumb(${i})" id="thumb-${i}" aria-label="تصویر ${i + 1} محصول" class="w-20 h-20 rounded-2xl overflow-hidden ${i === 0 ? 'border-2 border-light-primary bg-light-surface-container-lowest' : 'border border-light-outline-variant bg-light-surface-container-lowest opacity-80 hover:opacity-100'} shadow-sm transition-all">
+          <img src="${src}" alt="" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+
+    function switchThumb(idx) {
+      document.getElementById('main-product-img').src = currentImgs[idx];
+      currentImgs.forEach((_, i) => {
+        const t = document.getElementById('thumb-' + i);
+        if (!t) return;
+        t.className = i === idx
+          ? 'w-20 h-20 rounded-2xl overflow-hidden border-2 border-light-primary bg-light-surface-container-lowest shadow-sm transition-all'
+          : 'w-20 h-20 rounded-2xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest opacity-80 hover:opacity-100 shadow-sm transition-all';
+      });
+    }
+
+    function selectProduct(key, btn) {
+      const p = catalog[key];
+      if (!p) return;
+      document.querySelectorAll('.prod-switch').forEach(b => {
+        b.className = 'prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors';
+      });
+      if (btn) btn.className = 'prod-switch shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors';
+
+      document.getElementById('product-category').textContent = p.cat;
+      document.getElementById('product-title').textContent = p.title;
+      document.getElementById('product-desc').textContent = p.desc;
+      document.getElementById('spec-weight').textContent = p.weight;
+      document.getElementById('spec-pack').textContent = p.pack;
+      document.getElementById('spec-storage').textContent = p.storage;
+
+      currentImgs = p.imgs;
+      document.getElementById('main-product-img').src = currentImgs[0];
+      renderThumbs();
+
+      const vbox = document.getElementById('variant-box');
+      if (p.hasVariants) {
+        vbox.classList.remove('hidden');
+        vbox.classList.add('flex');
+        selectNonkhan(14);
+      } else {
+        vbox.classList.add('hidden');
+        vbox.classList.remove('flex');
+        unitPrice = p.price;
+        document.getElementById('product-price').textContent = toFa(unitPrice) + ' تومان';
+        updateQty(0);
+      }
+      renderRelated(key);
+    }
+
+    function renderRelated(currentKey) {
+      const current = catalog[currentKey];
+      if (!current) return;
+      const sameCat = Object.entries(catalog).filter(([k, item]) => k !== currentKey && item.cat === current.cat);
+      const subtitle = document.getElementById('related-subtitle');
+      let items = sameCat;
+      if (items.length === 0) {
+        subtitle.textContent = 'پیشنهادهای مکمل هاما کالا';
+        const fallbackKeys = ['asal_gavan', 'gerdo_sefid', 'badam', 'nonkhan'].filter(k => k !== currentKey).slice(0, 4);
+        items = fallbackKeys.map(k => [k, catalog[k]]);
+      } else {
+        subtitle.textContent = 'محصولات هم‌دسته · ' + current.cat;
+      }
+      const grid = document.getElementById('related-grid');
+      grid.innerHTML = items.map(([k, item]) => `
+        <article class="group rounded-[22px] rounded-tl-[10px] overflow-hidden bg-light-surface-container-lowest ring-1 ring-light-outline-variant/55 shadow-xs hover:ring-honey/75 hover:shadow-md transition-all flex flex-col">
+          <button type="button" onclick="selectProduct('${k}', document.querySelector('.prod-switch[onclick*=\\'${k}\\']')); window.scrollTo({top: 0, behavior: 'smooth'});" class="text-right flex-1 flex flex-col w-full">
+            <div class="relative w-full aspect-square overflow-hidden bg-light-surface-container-low">
+              <img src="${item.imgs[0]}" alt="${item.title}" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105" />
+              <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-light-on-surface/10 to-transparent pointer-events-none" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 -mt-3 flex-1 w-full rounded-t-[18px] bg-light-surface-container-lowest px-3.5 pt-3 pb-3.5 flex flex-col justify-between gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary leading-snug transition-colors">${item.title}</span>
+                <span class="inline-flex w-fit px-2 py-0.5 rounded-full bg-light-surface-container-low/80 ring-1 ring-light-outline-variant/40 font-label text-label-sm text-light-on-surface-variant">${item.weight}</span>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-light-outline-variant/30">
+                <span class="font-body text-body-md text-light-primary tabular-nums">${toFa(item.price)} تومان</span>
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant group-hover:text-light-primary transition-colors" aria-hidden="true">arrow_back</span>
+              </div>
+            </div>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function selectNonkhan(count) {
+      unitPrice = count === 60 ? 1380000 : 370000;
+      document.getElementById('product-price').textContent = toFa(unitPrice) + ' تومان';
+      document.getElementById('spec-weight').textContent = count === 60 ? 'بسته ۶۰ تایی' : 'بسته ۱۴ تایی';
+      const b14 = document.getElementById('var-14');
+      const b60 = document.getElementById('var-60');
+      if (count === 14) {
+        b14.className = 'py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-all';
+        b14.setAttribute('aria-pressed', 'true');
+        b60.className = 'py-2.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-all';
+        b60.setAttribute('aria-pressed', 'false');
+      } else {
+        b60.className = 'py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-all';
+        b60.setAttribute('aria-pressed', 'true');
+        b14.className = 'py-2.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-all';
+        b14.setAttribute('aria-pressed', 'false');
+      }
+      updateQty(0);
+    }
+
+    function updateQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('qty-val').textContent = toFa(qty);
+      document.getElementById('cta-text').textContent = 'افزودن به سبد خرید · ' + toFa(qty * unitPrice) + ' تومان';
+    }
+
+    renderRelated('asal_gavan');
+  </script>
+
+
+
+</body></html>

@@ -95,13 +95,18 @@
   font-weight: normal;
   font-style: normal;
   font-size: 24px;
-  line-height: 1;
+  line-height: 1 !important;
   letter-spacing: normal;
   text-transform: none;
   display: inline-block;
+  width: 1em;
+  height: 1em;
+  box-sizing: content-box;
+  overflow: hidden;
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
+  vertical-align: middle;
   -webkit-font-feature-settings: "liga";
   -webkit-font-smoothing: antialiased;
   font-variation-settings:
@@ -131,6 +136,12 @@
     line-height: 44px;
     font-weight: 700;
   }
+}
+
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 700;
 }
 
 .text-headline-lg {

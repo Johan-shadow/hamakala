@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { RotateCcw } from 'lucide-react';
+import { Icon } from '@/components/ui/icon';
 
 export function RetryPaymentButton({ code }: { code: string }) {
   const router = useRouter();
@@ -45,7 +45,7 @@ export function RetryPaymentButton({ code }: { code: string }) {
         disabled={pending}
         className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-light-primary px-5 py-2.5 font-label text-label-lg text-light-on-primary transition-all hover:bg-light-primary-container disabled:opacity-50"
       >
-        <RotateCcw className="h-4 w-4" aria-hidden />
+        <Icon name="refresh" className="text-[18px]" />
         {pending ? 'در حال انتقال…' : 'پرداخت این سفارش'}
       </button>
       {error ? (

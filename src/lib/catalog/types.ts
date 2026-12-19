@@ -23,6 +23,7 @@ export interface ProductSummary {
   name: string;
   description: string;
   packaging: string;
+  storage: string | null;
   image: string;
   gallery: string[];
   category: { slug: string; name: string };

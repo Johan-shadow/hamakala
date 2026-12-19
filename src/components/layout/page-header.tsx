@@ -13,7 +13,15 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function PageHeader({ className = '' }: { className?: string }) {
+export function PageHeader({
+  className = '',
+  backHref,
+  nav = true,
+}: {
+  className?: string;
+  backHref?: string;
+  nav?: boolean;
+}) {
   const pathname = usePathname();
   const hydrated = useHydrated();
   const cartCount = useAppSelector((state) => state.cart.data.itemCount);
@@ -21,29 +29,42 @@ export function PageHeader({ className = '' }: { className?: string }) {
 
   return (
     <header
-      className={`flex items-center justify-between border-b border-light-outline-variant/50 py-gutter-xs pb-gutter-md ${className}`}
+      className={`flex items-center justify-between gap-3 border-b border-light-outline-variant/50 py-gutter-xs pb-gutter-md ${className}`}
     >
-      <Logo />
+      <div className="flex items-center gap-3">
+        {backHref ? (
+          <Link
+            href={backHref}
+            aria-label="بازگشت به محصولات"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-light-outline-variant/50 bg-light-surface-container-lowest/90 text-light-on-surface shadow-sm backdrop-blur-sm transition-all hover:border-honey active:scale-95"
+          >
+            <Icon name="arrow_forward" className="text-[20px]" />
+          </Link>
+        ) : null}
+        <Logo />
+      </div>
 
-      <nav aria-label="ناوبری دسکتاپ" className="hidden items-center gap-gutter-xl md:flex">
-        {mainLinks.map((link) => {
-          const active = isActive(pathname, link.href);
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={active ? 'page' : undefined}
-              className={
-                active
-                  ? 'border-b-2 border-honey pb-1 font-label text-label-lg text-light-primary'
-                  : 'font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface'
-              }
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-      </nav>
+      {nav ? (
+        <nav aria-label="ناوبری دسکتاپ" className="hidden items-center gap-gutter-lg md:flex lg:gap-gutter-xl">
+          {mainLinks.map((link) => {
+            const active = isActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                className={
+                  active
+                    ? 'border-b-2 border-honey pb-1 font-label text-label-lg text-light-primary'
+                    : 'font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface'
+                }
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+      ) : null}
 
       <Link
         href="/cart"

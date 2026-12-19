@@ -16,6 +16,7 @@ export function toProductSummary(product: ProductRow): ProductSummary {
     name: product.name,
     description: product.description,
     packaging: product.packaging,
+    storage: product.storage,
     image: product.image,
     gallery: product.gallery,
     category: { slug: product.category.slug, name: product.category.name },

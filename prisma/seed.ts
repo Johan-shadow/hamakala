@@ -6,92 +6,241 @@ const categories = [
   {
     slug: 'honey',
     name: 'عسل',
-    description: 'عسل طبیعی کوهستان با عطر گیاهان وحشی.',
-    image: '/images/originals/stitch-asset-00-1024x1024.webp',
+    description: 'عسل طبیعی کوهستان خوانسار؛ حرارت‌ندیده و خالص.',
+    image: '/images/categories/honey.webp',
     sortOrder: 1,
   },
   {
-    slug: 'sweets',
-    name: 'شیرینی خوانساری',
-    description: 'شیرینی سنتی خوانساری با دستور اصیل و پخت تازه.',
-    image: '/images/originals/stitch-asset-01-1024x1024.webp',
+    slug: 'bread',
+    name: 'نان خوانساری',
+    description: 'نان سنتی خوانساری با پخت اصیل و بسته‌بندی بهداشتی.',
+    image: '/images/categories/bread.webp',
     sortOrder: 2,
+  },
+  {
+    slug: 'walnut',
+    name: 'مغز گردو',
+    description: 'مغز گردوی امساله خوانسار؛ سفید، معمولی و خورشتی.',
+    image: '/images/categories/walnut.webp',
+    sortOrder: 3,
+  },
+  {
+    slug: 'almond',
+    name: 'مغز بادام',
+    description: 'مغز بادام سنگی خوانسار محصول ۱۴۰۵.',
+    image: '/images/categories/almond.webp',
+    sortOrder: 4,
   },
   {
     slug: 'raisins',
     name: 'کشمش',
-    description: 'کشمش آفتابی، دست‌چین و بدون مواد نگهدارنده.',
-    image: '/images/originals/stitch-asset-02-1024x1024.webp',
-    sortOrder: 3,
+    description: 'کشمش آفتابی و سایه‌خشک خوانسار، تمیز و بدون افزودنی.',
+    image: '/images/categories/raisins.webp',
+    sortOrder: 5,
   },
   {
-    slug: 'walnuts',
-    name: 'گردو',
-    description: 'گردوی تازه باغی با مغز پر و خوش‌طعم.',
-    image: '/images/originals/stitch-asset-03-1024x1024.webp',
-    sortOrder: 4,
+    slug: 'plum',
+    name: 'آلوی خوانسار',
+    description: 'آلو خورشتی تازه، نرم و ارگانیک با طعم ملس اصیل.',
+    image: '/images/categories/plum.webp',
+    sortOrder: 6,
+  },
+  {
+    slug: 'apricot',
+    name: 'برگه زردآلو',
+    description: 'برگه زردآلوی امساله، تازه و نرم درجه یک.',
+    image: '/images/categories/apricot.webp',
+    sortOrder: 7,
+  },
+  {
+    slug: 'nuts',
+    name: 'آجیل',
+    description: 'آجیل و مغزیجات تازه خوانسار.',
+    image: '/images/categories/nuts.webp',
+    sortOrder: 8,
   },
 ];
 
 const products = [
   {
-    slug: 'honey',
-    name: 'عسل طبیعی',
+    slug: 'asal-gavan',
+    name: 'عسل گون انگبین',
     categorySlug: 'honey',
     description:
-      'عسل خالص و طبیعی با طعم ملایم و عطر گیاهان کوهستانی، عرضه‌شده در بسته‌بندی شیشه‌ای بهداشتی.',
+      'عسل گون انگبین طبیعی و ارگانیک خوانسار، حرارت‌ندیده و خالص با قند پایین؛ گزینه‌ای مناسب برای بیماران دیابتی و مصرف روزانه.',
     packaging: 'ظرف شیشه‌ای',
-    image: '/images/originals/stitch-asset-00-1024x1024.webp',
-    gallery: ['/images/originals/stitch-asset-00-1024x1024.webp', '/images/originals/stitch-asset-05-1200x896.webp'],
-    options: [
-      { grams: 500, label: 'نیم کیلو (۵۰۰ گرم)', shortLabel: '۵۰۰ گرم', price: 480_000, isDefault: true },
-      { grams: 1000, label: 'یک کیلو (۱ کیلوگرم)', shortLabel: '۱ کیلوگرم', price: 920_000, isDefault: false },
+    storage: 'در داخل کابینت نگهداری شود؛ در جای خیلی خنک یا زیر نور آفتاب قرار نگیرد.',
+    gallery: [
+      '/images/products/asal-gavan/main.webp',
+      '/images/products/asal-gavan/02.webp',
+      '/images/products/asal-gavan/03.webp',
     ],
+    options: [{ grams: 1000, label: '۱۰۰۰ گرم', shortLabel: '۱۰۰۰ گرم', price: 1_200_000, isDefault: true }],
   },
   {
-    slug: 'sweets',
-    name: 'شیرینی خوانساری',
-    categorySlug: 'sweets',
+    slug: 'asal-giyah',
+    name: 'عسل چند گیاه',
+    categorySlug: 'honey',
     description:
-      'شیرینی سنتی و ترد خوانساری پخته‌شده با دستور اصیل، هل طبیعی و مغز تازه، در بسته‌بندی ویژه.',
-    packaging: 'جعبه بهداشتی',
-    image: '/images/originals/stitch-asset-01-1024x1024.webp',
-    gallery: ['/images/originals/stitch-asset-01-1024x1024.webp'],
+      'عسل چند گیاه کوهستانی خوانسار؛ کمک به درمان گلودرد و سرماخوردگی، دفع سموم بدن، تامین انرژی طبیعی و تقویت سیستم ایمنی.',
+    packaging: 'ظرف یک کیلویی',
+    storage: 'در داخل کابینت نگهداری شود؛ دور از نور مستقیم خورشید و رطوبت.',
+    gallery: [
+      '/images/products/asal-giyah/main.webp',
+      '/images/products/asal-giyah/02.webp',
+      '/images/products/asal-giyah/03.webp',
+    ],
+    options: [{ grams: 1000, label: '۱۰۰۰ گرم', shortLabel: '۱۰۰۰ گرم', price: 700_000, isDefault: true }],
+  },
+  {
+    slug: 'non-khansari',
+    name: 'نان خوانساری',
+    categorySlug: 'bread',
+    description:
+      'پخت سنتی خوانسار با آرد گندم، روغن، زعفران، گلاب و شکر؛ بسته‌بندی بهداشتی تکی با نشان سیب سلامت.',
+    packaging: 'تکی پلاستیک شفاف · سیب سلامت',
+    storage: 'در جای خشک و خنک و در بسته دربسته نگهداری شود.',
+    gallery: [
+      '/images/products/non-khansari/main.webp',
+      '/images/products/non-khansari/02.webp',
+      '/images/products/non-khansari/03.webp',
+      '/images/products/non-khansari/04.webp',
+    ],
     options: [
-      { grams: 400, label: 'بسته ۴۰۰ گرمی', shortLabel: '۴۰۰ گرم', price: 320_000, isDefault: true },
+      { grams: 14, label: 'بسته ۱۴ تایی', shortLabel: '۱۴ تایی', price: 370_000, isDefault: true },
+      { grams: 60, label: 'بسته ۶۰ تایی', shortLabel: '۶۰ تایی', price: 1_380_000, isDefault: false },
     ],
   },
   {
-    slug: 'raisins',
-    name: 'کشمش',
+    slug: 'gerdo-sefid',
+    name: 'مغز گردو سفید',
+    categorySlug: 'walnut',
+    description:
+      'مغز گردو سفید امساله خوانسار، چرب، خوش‌طعم و ترد با کیفیت ممتاز؛ مناسب صبحانه و پذیرایی.',
+    packaging: 'نایلون شفاف',
+    storage: 'برای حفظ تازگی و رنگ روشن، در جای خنک یا یخچال نگهداری شود.',
+    gallery: [
+      '/images/products/gerdo-sefid/main.webp',
+      '/images/products/gerdo-sefid/02.webp',
+      '/images/products/gerdo-sefid/03.webp',
+    ],
+    options: [{ grams: 500, label: '۵۰۰ گرم', shortLabel: '۵۰۰ گرم', price: 1_350_000, isDefault: true }],
+  },
+  {
+    slug: 'gerdo-mamoli',
+    name: 'مغز گردو معمولی',
+    categorySlug: 'walnut',
+    description: 'مغز گردو شکری خوانسار محصول ۱۴۰۵؛ خوش‌عطر، پرمغز و مناسب مصرف روزانه.',
+    packaging: 'کیسه پلاستیکی براق',
+    storage: 'در جای خنک و خشک یا داخل یخچال نگهداری شود.',
+    gallery: [
+      '/images/products/gerdo-mamoli/main.webp',
+      '/images/products/gerdo-mamoli/02.webp',
+      '/images/products/gerdo-mamoli/03.webp',
+    ],
+    options: [{ grams: 500, label: '۵۰۰ گرم', shortLabel: '۵۰۰ گرم', price: 1_040_000, isDefault: true }],
+  },
+  {
+    slug: 'gerdo-khorshti',
+    name: 'مغز گردو خورشتی',
+    categorySlug: 'walnut',
+    description:
+      'مغز گردوی تازه از پوست جداشده خوانسار، سرشار از روغن طبیعی و ایده‌آل برای فسنجان و خورشت‌ها.',
+    packaging: 'نایلون شفاف',
+    storage: 'در جای خنک یا یخچال نگهداری شود.',
+    gallery: [
+      '/images/products/gerdo-khorshti/main.webp',
+      '/images/products/gerdo-khorshti/02.webp',
+      '/images/products/gerdo-khorshti/03.webp',
+    ],
+    options: [{ grams: 500, label: '۵۰۰ گرم', shortLabel: '۵۰۰ گرم', price: 700_000, isDefault: true }],
+  },
+  {
+    slug: 'badam',
+    name: 'مغز بادام',
+    categorySlug: 'almond',
+    description:
+      'مغز بادام سنگی خوانسار محصول ۱۴۰۵؛ سرشار از ویتامین E، آنتی‌اکسیدان، پروتئین و فیبر طبیعی.',
+    packaging: 'نایلون شفاف',
+    storage: 'در جای خشک و خنک یا یخچال نگهداری شود.',
+    gallery: [
+      '/images/products/badam/main.webp',
+      '/images/products/badam/02.webp',
+      '/images/products/badam/03.webp',
+    ],
+    options: [{ grams: 500, label: '۵۰۰ گرم', shortLabel: '۵۰۰ گرم', price: 1_750_000, isDefault: true }],
+  },
+  {
+    slug: 'keshmesh-aftabi',
+    name: 'کشمش آفتابی',
     categorySlug: 'raisins',
-    description:
-      'کشمش پلویی و آفتابی دست‌چین بدون تیزاب و مواد نگهدارنده، با طعمی شیرین و بافتی نرم و تازه.',
-    packaging: 'بسته‌بندی زیپ‌کیپ',
-    image: '/images/originals/stitch-asset-02-1024x1024.webp',
-    gallery: ['/images/originals/stitch-asset-02-1024x1024.webp'],
-    options: [
-      { grams: 500, label: 'نیم کیلو (۵۰۰ گرم)', shortLabel: '۵۰۰ گرم', price: 240_000, isDefault: true },
-      { grams: 1000, label: 'یک کیلو (۱ کیلوگرم)', shortLabel: '۱ کیلوگرم', price: 460_000, isDefault: false },
+    description: 'کشمش آفتاب‌خشک خوانسار، تمیز، شیرین و بدون مواد افزودنی.',
+    packaging: 'کیسه پلاستیکی براق',
+    storage: 'در جای خنک یا یخچال نگهداری شود.',
+    gallery: [
+      '/images/products/keshmesh-aftabi/main.webp',
+      '/images/products/keshmesh-aftabi/02.webp',
+      '/images/products/keshmesh-aftabi/03.webp',
     ],
+    options: [{ grams: 1000, label: '۱۰۰۰ گرم', shortLabel: '۱۰۰۰ گرم', price: 680_000, isDefault: true }],
   },
   {
-    slug: 'walnuts',
-    name: 'گردو',
-    categorySlug: 'walnuts',
-    description:
-      'گردوی تازه باغی با مغز پر، چرب و خوش‌طعم، دست‌چین‌شده از بهترین باغ‌های کوهستانی.',
-    packaging: 'کیسه پارچه‌ای و بهداشتی',
-    image: '/images/originals/stitch-asset-03-1024x1024.webp',
-    gallery: ['/images/originals/stitch-asset-03-1024x1024.webp'],
-    options: [
-      { grams: 500, label: 'نیم کیلو (۵۰۰ گرم)', shortLabel: '۵۰۰ گرم', price: 590_000, isDefault: true },
-      { grams: 1000, label: 'یک کیلو (۱ کیلوگرم)', shortLabel: '۱ کیلوگرم', price: 1_140_000, isDefault: false },
+    slug: 'keshmesh-sayeh',
+    name: 'کشمش سایه خشک',
+    categorySlug: 'raisins',
+    description: 'کشمش سایه‌خشک خوش‌رنگ خوانسار، تمیز، شیرین و لطیف.',
+    packaging: 'کیسه پلاستیکی براق',
+    storage: 'در جای خنک یا یخچال نگهداری شود.',
+    gallery: [
+      '/images/products/keshmesh-sayeh/main.webp',
+      '/images/products/keshmesh-sayeh/02.webp',
+      '/images/products/keshmesh-sayeh/03.webp',
     ],
+    options: [{ grams: 500, label: '۵۰۰ گرم', shortLabel: '۵۰۰ گرم', price: 950_000, isDefault: true }],
+  },
+  {
+    slug: 'alo-khorshti',
+    name: 'آلو خورشتی',
+    categorySlug: 'plum',
+    description: 'آلوشور خورشتی امساله خوانسار، تازه، نرم و ارگانیک با طعم ملس اصیل.',
+    packaging: 'کیسه پلاستیکی',
+    storage: 'در جای خنک یا یخچال نگهداری شود.',
+    gallery: ['/images/products/alo-khorshti/main.webp'],
+    options: [{ grams: 1000, label: '۱۰۰۰ گرم', shortLabel: '۱۰۰۰ گرم', price: 700_000, isDefault: true }],
+  },
+  {
+    slug: 'barghe-zardalu',
+    name: 'برگه زردآلو',
+    categorySlug: 'apricot',
+    description: 'برگه زردآلوی امساله، تازه و نرم درجه یک، بدون تیزاب و کاملاً ارگانیک.',
+    packaging: 'کیسه پلاستیکی',
+    storage: 'در جای خشک و خنک و ترجیحاً در یخچال نگهداری شود.',
+    gallery: [
+      '/images/products/barghe-zardalu/main.webp',
+      '/images/products/barghe-zardalu/02.webp',
+      '/images/products/barghe-zardalu/03.webp',
+    ],
+    options: [{ grams: 500, label: '۵۰۰ گرم', shortLabel: '۵۰۰ گرم', price: 850_000, isDefault: true }],
   },
 ];
 
 async function main() {
+  const categorySlugs = categories.map((category) => category.slug);
+  const productSlugs = products.map((product) => product.slug);
+
+  // Remove catalog rows that are no longer part of the storefront.
+  const staleProducts = await prisma.product.findMany({
+    where: { slug: { notIn: productSlugs } },
+    select: { id: true },
+  });
+  const staleIds = staleProducts.map((product) => product.id);
+  if (staleIds.length > 0) {
+    await prisma.cartItem.deleteMany({ where: { productId: { in: staleIds } } });
+    await prisma.cartItem.deleteMany({ where: { weightOption: { productId: { in: staleIds } } } });
+    await prisma.product.deleteMany({ where: { id: { in: staleIds } } });
+  }
+  await prisma.category.deleteMany({ where: { slug: { notIn: categorySlugs } } });
+
   for (const category of categories) {
     await prisma.category.upsert({
       where: { slug: category.slug },
@@ -105,26 +254,26 @@ async function main() {
       where: { slug: product.categorySlug },
     });
 
+    const data = {
+      name: product.name,
+      description: product.description,
+      packaging: product.packaging,
+      storage: product.storage,
+      image: product.gallery[0],
+      gallery: product.gallery,
+      categoryId: category.id,
+      isActive: true,
+    };
+
     const saved = await prisma.product.upsert({
       where: { slug: product.slug },
-      update: {
-        name: product.name,
-        description: product.description,
-        packaging: product.packaging,
-        image: product.image,
-        gallery: product.gallery,
-        categoryId: category.id,
-        isActive: true,
-      },
-      create: {
-        slug: product.slug,
-        name: product.name,
-        description: product.description,
-        packaging: product.packaging,
-        image: product.image,
-        gallery: product.gallery,
-        categoryId: category.id,
-      },
+      update: data,
+      create: { slug: product.slug, ...data },
+    });
+
+    const optionGrams = product.options.map((option) => option.grams);
+    await prisma.weightOption.deleteMany({
+      where: { productId: saved.id, grams: { notIn: optionGrams } },
     });
 
     for (const [index, option] of product.options.entries()) {
@@ -159,7 +308,7 @@ async function main() {
   });
 
   if (process.env.NODE_ENV === 'production' && process.env.SEED_DEMO !== 'true') {
-    console.log('Seed completed: 4 categories, 4 products');
+    console.log(`Seed completed: ${categories.length} categories, ${products.length} products`);
     return;
   }
 
@@ -169,13 +318,13 @@ async function main() {
     create: { phone: '09123456789', name: 'مشتری نمونه' },
   });
 
-  const honey = await prisma.product.findUniqueOrThrow({ where: { slug: 'honey' } });
+  const honey = await prisma.product.findUniqueOrThrow({ where: { slug: 'asal-gavan' } });
   const honeyOption = await prisma.weightOption.findFirstOrThrow({
-    where: { productId: honey.id, grams: 500 },
+    where: { productId: honey.id, grams: 1000 },
   });
-  const sweets = await prisma.product.findUniqueOrThrow({ where: { slug: 'sweets' } });
-  const sweetsOption = await prisma.weightOption.findFirstOrThrow({
-    where: { productId: sweets.id },
+  const bread = await prisma.product.findUniqueOrThrow({ where: { slug: 'non-khansari' } });
+  const breadOption = await prisma.weightOption.findFirstOrThrow({
+    where: { productId: bread.id, grams: 14 },
   });
 
   const demoOrder = await prisma.order.upsert({
@@ -186,9 +335,9 @@ async function main() {
       clientRequestId: 'seed-demo-order',
       userId: demoUser.id,
       status: OrderStatus.SHIPPED,
-      subtotal: 800_000,
+      subtotal: 1_570_000,
       shippingFee: 45_000,
-      total: 845_000,
+      total: 1_615_000,
       recipientName: 'مشتری نمونه',
       phone: '09123456789',
       province: 'اصفهان',
@@ -216,14 +365,14 @@ async function main() {
         },
         {
           orderId: demoOrder.id,
-          productId: sweets.id,
-          weightOptionId: sweetsOption.id,
-          productName: sweets.name,
-          optionLabel: sweetsOption.label,
-          unitPrice: sweetsOption.price,
+          productId: bread.id,
+          weightOptionId: breadOption.id,
+          productName: bread.name,
+          optionLabel: breadOption.label,
+          unitPrice: breadOption.price,
           quantity: 1,
-          lineTotal: sweetsOption.price,
-          image: sweets.image,
+          lineTotal: breadOption.price,
+          image: bread.image,
         },
       ],
     });
@@ -254,14 +403,16 @@ async function main() {
         orderId: demoOrder.id,
         provider: PaymentProvider.SANDBOX,
         status: PaymentStatus.SUCCEEDED,
-        amount: 845_000,
+        amount: demoOrder.total,
         referenceId: 'DEMO-140382',
         verifiedAt: new Date(base),
       },
     });
   }
 
-  console.log('Seed completed: 4 categories, 4 products, demo order HK-140382');
+  console.log(
+    `Seed completed: ${categories.length} categories, ${products.length} products, demo order HK-140382`
+  );
 }
 
 main()

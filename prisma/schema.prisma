@@ -88,6 +88,7 @@ model Product {
   name        String
   description String
   packaging   String
+  storage     String?
   image       String
   gallery     String[]
   isActive    Boolean  @default(true)

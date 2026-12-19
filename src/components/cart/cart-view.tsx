@@ -4,15 +4,35 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@/components/ui/icon';
 import { Logo, mainLinks } from '@/components/layout/brand';
-import { MobileNav } from '@/components/layout/mobile-nav';
-import { changeItemQuantity, removeItem } from '@/store/cart-slice';
+import { changeItemQuantity, clearCartError, removeItem } from '@/store/cart-slice';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import type { CartDTO } from '@/lib/cart/types';
 import { formatNumber, formatToman } from '@/lib/format';
 import { useHydrated } from '@/lib/use-hydrated';
 
-function optionText(slug: string, label: string) {
-  return ['honey', 'raisins', 'walnuts'].includes(slug) ? `وزن: ${label}` : label;
+function optionText(label: string) {
+  return label.includes('گرم') ? `وزن: ${label}` : label;
+}
+
+function CartError({ message }: { message: string | null }) {
+  const dispatch = useAppDispatch();
+  if (!message) return null;
+  return (
+    <div
+      role="alert"
+      className="flex items-center justify-between gap-2 rounded-2xl border border-light-error/30 bg-light-error-container px-4 py-2.5 font-body text-label-sm text-light-on-error-container"
+    >
+      <span>{message}</span>
+      <button
+        type="button"
+        aria-label="بستن پیام"
+        onClick={() => dispatch(clearCartError())}
+        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full hover:bg-light-error/10"
+      >
+        <Icon name="close" className="text-[15px]" />
+      </button>
+    </div>
+  );
 }
 
 function QuantityStepper({
@@ -66,6 +86,7 @@ export function CartView() {
   const cart = useAppSelector((state) => state.cart.data);
   const cartHydrated = useAppSelector((state) => state.cart.hydrated);
   const mutatingItemId = useAppSelector((state) => state.cart.mutatingItemId);
+  const cartError = useAppSelector((state) => state.cart.error);
 
   if (!hydrated || !cartHydrated) {
     return (
@@ -85,7 +106,7 @@ export function CartView() {
   return (
     <div className="min-h-screen bg-light-surface">
       {/* Mobile frame */}
-      <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col justify-between gap-gutter-lg bg-light-surface-container-lowest px-page-margin pt-gutter-md pb-28 md:hidden">
+      <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col justify-between gap-gutter-lg bg-light-surface-container-lowest px-page-margin pt-gutter-md pb-gutter-xl md:hidden">
         <div className="flex flex-col gap-gutter-md">
           <header className="flex items-center justify-between border-b border-light-outline-variant/50 py-gutter-xs pb-gutter-md">
             <div className="flex items-baseline gap-2">
@@ -102,6 +123,8 @@ export function CartView() {
               <Icon name="close" className="text-[20px]" />
             </Link>
           </header>
+
+          <CartError message={cartError} />
 
           {empty ? (
             <EmptyCart />
@@ -127,7 +150,7 @@ export function CartView() {
                             {item.productName}
                           </Link>
                           <p className="font-body text-body-md tabular-nums text-light-on-surface-variant">
-                            {optionText(item.productSlug, item.optionLabel)}
+                            {optionText(item.optionLabel)}
                           </p>
                         </div>
                         <button
@@ -199,6 +222,8 @@ export function CartView() {
           </span>
         </div>
 
+        <CartError message={cartError} />
+
         {empty ? (
           <EmptyCart />
         ) : (
@@ -224,7 +249,7 @@ export function CartView() {
                             {item.productName}
                           </Link>
                           <p className="font-body text-body-md tabular-nums text-light-on-surface-variant">
-                            {optionText(item.productSlug, item.optionLabel)}
+                            {optionText(item.optionLabel)}
                           </p>
                         </div>
                         <button
@@ -265,8 +290,6 @@ export function CartView() {
           </div>
         )}
       </div>
-
-      <MobileNav />
     </div>
   );
 }

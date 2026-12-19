@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth/session';
 import { getCartToken, setCartCookie } from '@/lib/cart/cookies';
-import { removeCartItem, updateCartItem } from '@/lib/cart/service';
+import { removeCartItem, serializeCart, updateCartItem } from '@/lib/cart/service';
 import { assertSameOrigin, jsonError, readJson } from '@/lib/http';
 
 const updateSchema = z.object({
@@ -34,7 +34,7 @@ export async function PATCH(
       await setCartCookie(result.token);
     }
 
-    return NextResponse.json({ cart: result.cart });
+    return NextResponse.json({ cart: serializeCart(result.cart) });
   } catch (error) {
     return jsonError(error);
   }
@@ -55,7 +55,7 @@ export async function DELETE(
       await setCartCookie(result.token);
     }
 
-    return NextResponse.json({ cart: result.cart });
+    return NextResponse.json({ cart: serializeCart(result.cart) });
   } catch (error) {
     return jsonError(error);
   }

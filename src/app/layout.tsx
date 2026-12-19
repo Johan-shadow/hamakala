@@ -20,15 +20,15 @@ const vazirmatn = Vazirmatn({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'),
   title: {
-    default: 'هاما کالا | خوراکی‌های اصیل ایرانی',
+    default: 'هاما کالا | خوراکی‌های اصیل خوانسار',
     template: '%s | هاما کالا',
   },
   description:
-    'فروشگاه اینترنتی هاما کالا؛ عسل طبیعی کوهستان، شیرینی سنتی خوانساری، کشمش آفتابی و گردوی تازه.',
+    'آنلاین شاپ هاما کالا؛ عرضه مستقیم عسل طبیعی، نان خوانساری، مغز گردو، بادام، کشمش، آلو و برگه زردآلو از خوانسار به قیمت تولیدی.',
   openGraph: {
-    title: 'هاما کالا | خوراکی‌های اصیل ایرانی',
+    title: 'هاما کالا | خوراکی‌های اصیل خوانسار',
     description:
-      'عسل طبیعی، شیرینی خوانساری، کشمش و گردوی تازه؛ عرضه مستقیم از باغ و کارگاه.',
+      'عسل طبیعی، نان خوانساری، مغز گردو، بادام، کشمش و خشکبار خوانسار مستقیم از تولیدکنندگان به قیمت تولیدی.',
     type: 'website',
     locale: 'fa_IR',
   },
@@ -43,8 +43,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${notoNaskh.variable} ${vazirmatn.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/material-symbols-outlined.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body
-        className="bg-light-surface text-light-on-surface font-body antialiased"
+        className="bg-light-surface text-light-on-surface font-body antialiased selection:bg-honey/20"
         suppressHydrationWarning
       >
         <Providers>{children}</Providers>

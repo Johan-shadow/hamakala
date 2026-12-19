@@ -2,12 +2,45 @@
 
 import { useState } from 'react';
 import { CategoryCard } from '@/components/catalog/category-card';
+import { Icon } from '@/components/ui/icon';
 import type { Category } from '@/lib/catalog/types';
+
+const pills = [
+  { key: 'all', label: 'همه' },
+  { key: 'honey', label: 'عسل' },
+  { key: 'bread', label: 'نان خوانساری' },
+  { key: 'walnuts', label: 'مغز گردو' },
+  { key: 'almonds', label: 'مغز بادام' },
+  { key: 'raisins', label: 'کشمش' },
+  { key: 'dried-fruit', label: 'آلو و برگه' },
+  { key: 'nuts', label: 'آجیل' },
+];
+
+const groupBySlug: Record<string, string> = {
+  honey: 'honey',
+  bread: 'bread',
+  walnut: 'walnuts',
+  almond: 'almonds',
+  raisins: 'raisins',
+  plum: 'dried-fruit',
+  apricot: 'dried-fruit',
+  nuts: 'nuts',
+};
+
+const unavailableCategories = [
+  { name: 'مویز', group: 'raisins', icon: 'spa' },
+  { name: 'سبزیجات خشک', group: 'dried-fruit', icon: 'eco' },
+];
 
 export function CategoryGrid({ categories }: { categories: Category[] }) {
   const [active, setActive] = useState('all');
-  const visible =
-    active === 'all' ? categories : categories.filter((category) => category.slug === active);
+
+  const visible = categories.filter(
+    (category) => active === 'all' || (groupBySlug[category.slug] ?? category.slug) === active
+  );
+  const unavailableVisible = unavailableCategories.filter(
+    (category) => active === 'all' || category.group === active
+  );
 
   const pill = (selected: boolean) =>
     selected
@@ -21,32 +54,48 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
         role="tablist"
         aria-label="دسته‌بندی محصولات"
       >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={active === 'all'}
-          onClick={() => setActive('all')}
-          className={pill(active === 'all')}
-        >
-          همه
-        </button>
-        {categories.map((category) => (
+        {pills.map((entry) => (
           <button
-            key={category.id}
+            key={entry.key}
             type="button"
             role="tab"
-            aria-selected={active === category.slug}
-            onClick={() => setActive(category.slug)}
-            className={pill(active === category.slug)}
+            aria-selected={active === entry.key}
+            onClick={() => setActive(entry.key)}
+            className={pill(active === entry.key)}
           >
-            {category.name}
+            {entry.label}
           </button>
         ))}
       </div>
 
-      <section aria-label="لیست دسته‌بندی‌ها" className="grid grid-cols-2 gap-gutter-md md:grid-cols-4 md:gap-gutter-lg">
+      <section
+        aria-label="لیست دسته‌بندی‌ها"
+        className="grid grid-cols-2 gap-gutter-md md:grid-cols-5"
+      >
         {visible.map((category) => (
           <CategoryCard key={category.id} category={category} />
+        ))}
+        {unavailableVisible.map((category) => (
+          <div
+            key={category.name}
+            className="flex flex-col overflow-hidden rounded-[22px] rounded-tl-[10px] bg-light-surface-container-lowest opacity-75 ring-1 ring-light-outline-variant/55"
+          >
+            <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-light-surface-container-low">
+              <Icon name={category.icon} className="text-[40px] text-light-outline" />
+              <span className="absolute right-2.5 top-2.5 rounded-full bg-light-surface-container-highest px-2.5 py-0.5 font-label text-label-sm text-light-on-surface-variant">
+                ناموجود
+              </span>
+            </div>
+            <div className="relative z-10 -mt-3 flex flex-1 flex-col gap-1.5 rounded-t-[18px] bg-light-surface-container-lowest px-3.5 pb-3 pt-2.5">
+              <span className="h-0.5 w-5 rounded-full bg-light-outline-variant" aria-hidden />
+              <div className="flex items-center justify-between gap-1">
+                <h2 className="font-title text-title-md text-light-on-surface-variant">
+                  {category.name}
+                </h2>
+                <span className="font-label text-label-sm text-light-outline">موجود نیست</span>
+              </div>
+            </div>
+          </div>
         ))}
       </section>
     </div>

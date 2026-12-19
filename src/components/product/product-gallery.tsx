@@ -16,7 +16,7 @@ export function ProductGallery({
   name: string;
 }) {
   const images = gallery.length > 0 ? gallery : [];
-  const [active, setActive] = useState(images[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
   const hydrated = useHydrated();
   const cartCount = useAppSelector((state) => state.cart.data.itemCount);
   const count = hydrated ? cartCount : 0;
@@ -25,8 +25,10 @@ export function ProductGallery({
     return <div className="aspect-square w-full bg-light-surface-container" />;
   }
 
+  const active = images[Math.min(activeIndex, images.length - 1)];
+
   return (
-    <div className="relative bg-light-surface-container-low md:flex md:gap-gutter-md">
+    <div className="relative bg-light-surface-container-low md:flex md:gap-gutter-md md:bg-transparent">
       <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-page-margin pt-gutter-md md:hidden">
         <Link
           href="/products"
@@ -49,16 +51,16 @@ export function ProductGallery({
       </header>
 
       {images.length > 1 ? (
-        <div className="hidden shrink-0 flex-col gap-3 md:flex">
+        <div id="thumb-list" className="hidden shrink-0 flex-col gap-3 md:flex">
           {images.map((image, index) => (
             <button
               key={`${image}-${index}`}
               type="button"
-              onClick={() => setActive(image)}
+              onClick={() => setActiveIndex(index)}
               aria-label={`تصویر ${index + 1} محصول`}
-              aria-pressed={image === active}
+              aria-pressed={index === activeIndex}
               className={
-                image === active
+                index === activeIndex
                   ? 'h-20 w-20 overflow-hidden rounded-2xl border-2 border-light-primary bg-light-surface-container-lowest shadow-sm transition-all'
                   : 'h-20 w-20 overflow-hidden rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest opacity-80 shadow-sm transition-all hover:opacity-100'
               }
@@ -69,7 +71,7 @@ export function ProductGallery({
         </div>
       ) : null}
 
-      <div className="relative aspect-square w-full overflow-hidden bg-light-surface-container-low md:aspect-[4/3.6] md:flex-1 md:rounded-3xl md:border md:border-light-outline-variant/40">
+      <div className="relative aspect-square w-full overflow-hidden bg-light-surface-container-low md:flex-1 md:rounded-3xl md:border md:border-light-outline-variant/40">
         <Image
           src={active}
           alt={name}
@@ -86,11 +88,11 @@ export function ProductGallery({
             <button
               key={`${image}-mobile-${index}`}
               type="button"
-              onClick={() => setActive(image)}
+              onClick={() => setActiveIndex(index)}
               aria-label={`نمای ${index + 1}`}
-              aria-pressed={image === active}
+              aria-pressed={index === activeIndex}
               className={
-                image === active
+                index === activeIndex
                   ? 'h-12 w-12 overflow-hidden rounded-xl border-2 border-light-primary bg-light-surface-container-lowest shadow-sm transition-all'
                   : 'h-12 w-12 overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest/90 opacity-80 shadow-sm transition-all hover:opacity-100'
               }

@@ -8,7 +8,13 @@ import { formatNumber, formatToman } from '@/lib/format';
 import { useAppDispatch } from '@/store/hooks';
 import { addItem } from '@/store/cart-slice';
 
-export function ProductPurchase({ product }: { product: ProductDetail }) {
+export function ProductPurchase({
+  product,
+  switcher,
+}: {
+  product: ProductDetail;
+  switcher: { slug: string; name: string }[];
+}) {
   const dispatch = useAppDispatch();
   const initial = product.options.find((option) => option.isDefault) ?? product.options[0];
   const [selectedId, setSelectedId] = useState(initial?.id ?? '');
@@ -21,8 +27,9 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
   const soldOut = !selected || selected.stock < 1;
 
   async function handleAdd() {
-    if (!selected || soldOut) return;
+    if (!selected || soldOut || pending) return;
     setPending(true);
+    setAdded(false);
     const result = await dispatch(addItem({ optionId: selected.id, quantity }));
     setPending(false);
     if (addItem.fulfilled.match(result)) {
@@ -41,7 +48,30 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
   }
 
   return (
-    <div className="relative z-10 -mt-6 flex flex-col gap-gutter-lg rounded-t-3xl bg-light-surface-container-lowest px-page-margin pt-gutter-lg pb-10 md:mt-0 md:rounded-none md:p-gutter-xl">
+    <main className="flex flex-col gap-gutter-md pt-1">
+      <div
+        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1"
+        aria-label="انتخاب محصول برای مشاهده جزئیات"
+      >
+        {switcher.map((item) => {
+          const active = item.slug === product.slug;
+          return (
+            <Link
+              key={item.slug}
+              href={`/products/${item.slug}`}
+              aria-current={active ? 'page' : undefined}
+              className={
+                active
+                  ? 'shrink-0 whitespace-nowrap rounded-full bg-light-primary px-3 py-1.5 font-label text-label-sm text-light-on-primary transition-colors'
+                  : 'shrink-0 whitespace-nowrap rounded-full border border-light-outline-variant/50 bg-light-surface-container-low px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant transition-colors hover:text-light-on-surface'
+              }
+            >
+              {item.name}
+            </Link>
+          );
+        })}
+      </div>
+
       <div className="flex items-start justify-between gap-gutter-md">
         <div className="flex flex-col gap-1">
           <Link
@@ -53,7 +83,7 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
           <h1 className="font-headline text-headline-lg text-light-on-surface">{product.name}</h1>
         </div>
         <p className="shrink-0 font-headline text-headline-md tabular-nums text-light-primary">
-          {selected ? formatToman(selected.price * quantity) : '—'}
+          {selected ? formatToman(selected.price) : '—'}
         </p>
       </div>
 
@@ -63,10 +93,10 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
 
       {product.options.length > 1 ? (
         <div className="flex flex-col gap-2">
-          <span className="font-label text-label-lg text-light-on-surface">انتخاب وزن</span>
+          <span className="font-label text-label-lg text-light-on-surface">انتخاب بسته‌بندی</span>
           <div
             role="radiogroup"
-            aria-label={`انتخاب وزن ${product.name}`}
+            aria-label={`انتخاب بسته ${product.name}`}
             className="grid grid-cols-2 gap-2 rounded-full border border-light-outline-variant/60 bg-light-surface-container-low p-1"
           >
             {product.options.map((option) => {
@@ -95,9 +125,9 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
 
       <div className="grid grid-cols-2 gap-gutter-sm">
         <div className="flex flex-col gap-0.5 rounded-2xl border border-light-outline-variant/40 bg-light-surface-container-low/75 p-gutter-md">
-          <span className="font-label text-label-sm text-light-on-surface-variant">وزن خالص</span>
+          <span className="font-label text-label-sm text-light-on-surface-variant">وزن / تعداد</span>
           <span className="font-title text-title-md tabular-nums text-light-on-surface">
-            {selected ? selected.shortLabel : '—'}
+            {selected ? selected.label : '—'}
           </span>
         </div>
         <div className="flex flex-col gap-0.5 rounded-2xl border border-light-outline-variant/40 bg-light-surface-container-low/75 p-gutter-md">
@@ -105,6 +135,20 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
           <span className="font-title text-title-md text-light-on-surface">{product.packaging}</span>
         </div>
       </div>
+
+      {product.storage ? (
+        <div className="flex items-start gap-2.5 rounded-2xl border border-honey/30 bg-light-surface-container-low/75 px-gutter-md py-3">
+          <Icon name="inventory_2" className="mt-0.5 shrink-0 text-[18px] text-light-primary" />
+          <div className="flex flex-col gap-0.5">
+            <span className="font-label text-label-sm font-semibold text-light-primary">
+              شرایط نگهداری
+            </span>
+            <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">
+              {product.storage}
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       <div className="flex flex-col gap-gutter-md pt-gutter-xs">
         <div className="flex items-center justify-between">
@@ -159,12 +203,13 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
         {added ? (
           <Link
             href="/cart"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-success/30 bg-success/10 px-6 py-2.5 font-label text-label-lg text-success transition-colors hover:bg-success/15"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-honey/40 bg-honey/10 px-6 py-2 font-label text-label-lg text-light-primary transition-colors hover:bg-honey/20"
           >
-            مشاهده سبد خرید و ادامه سفارش
+            مشاهده سبد خرید
+            <Icon name="arrow_back" className="text-[18px]" />
           </Link>
         ) : null}
       </div>
-    </div>
+    </main>
   );
 }

@@ -4,15 +4,21 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 
-const items = [
+const baseItems = [
   { href: '/', label: 'خانه', icon: 'home' },
   { href: '/products', label: 'محصولات', icon: 'storefront' },
   { href: '/categories', label: 'دسته‌بندی‌ها', icon: 'grid_view' },
-  { href: '/tracking', label: 'پیگیری', icon: 'local_shipping' },
 ];
 
 export function MobileNav() {
   const pathname = usePathname();
+  const onAbout = pathname === '/about' || pathname.startsWith('/about/');
+  const items = [
+    ...baseItems,
+    onAbout
+      ? { href: '/about', label: 'درباره ما', icon: 'info' }
+      : { href: '/tracking', label: 'پیگیری', icon: 'local_shipping' },
+  ];
 
   return (
     <nav aria-label="ناوبری موبایل" className="fixed inset-x-4 bottom-4 z-40 mx-auto max-w-md md:hidden">

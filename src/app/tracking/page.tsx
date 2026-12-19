@@ -109,7 +109,7 @@ export default async function TrackingPage({
 
   return (
     <div className="min-h-screen bg-light-surface">
-      <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col gap-gutter-lg bg-light-surface-container-lowest px-page-margin pt-gutter-md pb-28 md:my-6 md:max-w-3xl md:rounded-3xl md:border md:border-light-outline-variant/50 md:px-gutter-xl md:pb-gutter-xl md:shadow-sm lg:max-w-6xl">
+      <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col gap-gutter-lg bg-light-surface-container-lowest px-page-margin pt-gutter-md md:my-6 md:max-w-3xl md:rounded-3xl md:border md:border-light-outline-variant/50 md:px-gutter-xl md:pb-gutter-xl md:shadow-sm lg:max-w-6xl">
         <PageHeader />
 
         <main className="mx-auto flex w-full max-w-xl flex-col gap-gutter-lg md:max-w-none">

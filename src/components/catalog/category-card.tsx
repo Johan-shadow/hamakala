@@ -15,12 +15,12 @@ export function CategoryCard({
       href={`/products?category=${category.slug}`}
       className="group flex flex-col overflow-hidden rounded-[22px] rounded-tl-[10px] bg-light-surface-container-lowest shadow-xs ring-1 ring-light-outline-variant/55 transition-all hover:shadow-md hover:ring-honey/75"
     >
-      <span className="relative block aspect-[4/3] w-full overflow-hidden bg-light-surface-container-low">
+      <span className="relative block aspect-square w-full overflow-hidden bg-light-surface-container-low">
         <Image
           src={category.image}
           alt={category.name}
           fill
-          sizes={compact ? '(max-width: 768px) 112px, 280px' : '(max-width: 768px) 50vw, 280px'}
+          sizes={compact ? '112px' : '(max-width: 768px) 50vw, 240px'}
           className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
         />
         <span
@@ -28,22 +28,22 @@ export function CategoryCard({
           aria-hidden
         />
       </span>
-      <span
-        className={
-          compact
-            ? 'relative z-10 -mt-3 flex flex-1 flex-col items-center justify-center gap-1 rounded-t-[18px] bg-light-surface-container-lowest px-2.5 pb-2.5 pt-2.5 text-center'
-            : 'relative z-10 -mt-3 flex flex-1 flex-col gap-1.5 rounded-t-[18px] bg-light-surface-container-lowest px-3 pb-3 pt-2.5'
-        }
-      >
-        <span
-          className="h-0.5 w-5 rounded-full bg-honey/45 transition-all group-hover:w-7 group-hover:bg-honey"
-          aria-hidden
-        />
-        {compact ? (
+      {compact ? (
+        <span className="relative z-10 -mt-3 flex flex-1 flex-col items-center justify-center gap-1 rounded-t-[18px] bg-light-surface-container-lowest px-3 pb-3 pt-2.5 text-center">
+          <span
+            className="h-0.5 w-5 rounded-full bg-honey/45 transition-all group-hover:w-7 group-hover:bg-honey"
+            aria-hidden
+          />
           <span className="whitespace-nowrap font-title text-label-lg text-light-on-surface transition-colors group-hover:text-light-primary">
             {category.name}
           </span>
-        ) : (
+        </span>
+      ) : (
+        <span className="relative z-10 -mt-3 flex flex-1 flex-col gap-1.5 rounded-t-[18px] bg-light-surface-container-lowest px-3.5 pb-3 pt-2.5">
+          <span
+            className="h-0.5 w-5 rounded-full bg-honey/45 transition-all group-hover:w-7 group-hover:bg-honey"
+            aria-hidden
+          />
           <span className="flex items-center justify-between gap-1">
             <span className="font-title text-title-md text-light-on-surface transition-colors group-hover:text-light-primary">
               {category.name}
@@ -53,8 +53,8 @@ export function CategoryCard({
               className="shrink-0 text-[18px] text-light-on-surface-variant transition-colors group-hover:text-light-primary"
             />
           </span>
-        )}
-      </span>
+        </span>
+      )}
     </Link>
   );
 }

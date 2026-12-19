@@ -39,7 +39,7 @@ export default async function CheckoutConfirmPage({
   ]);
   if (!order) notFound();
 
-  const result = payment === 'success' || payment === 'failed' ? payment : null;
+  const result = payment === 'success' || payment === 'failed' || payment === 'pending' ? payment : null;
   const needsPayment = order.paymentStatus !== 'SUCCEEDED';
 
   return (
@@ -51,7 +51,7 @@ export default async function CheckoutConfirmPage({
         total={order.total}
       />
 
-      <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col gap-gutter-lg bg-light-surface-container-lowest px-page-margin pt-gutter-md pb-28 md:my-6 md:max-w-3xl md:rounded-3xl md:border md:border-light-outline-variant/50 md:px-gutter-xl md:pb-gutter-xl md:shadow-sm lg:max-w-5xl">
+      <div className="mx-auto flex min-h-[884px] w-full max-w-md flex-col gap-gutter-lg bg-light-surface-container-lowest px-page-margin pt-gutter-md md:my-6 md:max-w-3xl md:rounded-3xl md:border md:border-light-outline-variant/50 md:px-gutter-xl md:pb-gutter-xl md:shadow-sm lg:max-w-5xl">
         <PageHeader />
 
         <main className="mx-auto flex w-full max-w-xl flex-col gap-gutter-lg md:max-w-none">

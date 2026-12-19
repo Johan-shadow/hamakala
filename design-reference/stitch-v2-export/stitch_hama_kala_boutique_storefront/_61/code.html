@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هاما کالا — درباره ما (تبلت)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'honey': '#C88A2E',
+        'honey-bright': '#E0A443',
+        'sage': '#4A5D4E',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B1613',
+        'light-on-primary': '#F7F3EC',
+        'light-primary-container': '#2D2520',
+        'light-on-primary-container': '#EDE6DA',
+        'light-secondary': '#8A5A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E4C8',
+        'light-on-secondary-container': '#3D2600',
+        'light-tertiary': '#4A5D4E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F3EC',
+        'light-on-background': '#1B1613',
+        'light-surface': '#F7F3EC',
+        'light-surface-dim': '#DFD8CC',
+        'light-surface-bright': '#FAF7F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1ECE2',
+        'light-surface-container': '#EAE3D7',
+        'light-surface-container-high': '#E2D9CB',
+        'light-surface-container-highest': '#D8CEBE',
+        'light-on-surface': '#1B1613',
+        'light-surface-variant': '#E7DFD1',
+        'light-on-surface-variant': '#524942',
+        'light-outline': '#7A6F67',
+        'light-outline-variant': '#D5CBBF',
+        'light-inverse-surface': '#1B1613',
+        'light-inverse-on-surface': '#F7F3EC',
+        'light-inverse-primary': '#E0A443',
+        'dark-primary': '#E0A443',
+        'dark-on-primary': '#1B1613',
+        'dark-primary-container': '#2D2520',
+        'dark-on-primary-container': '#F7F3EC',
+        'dark-secondary': '#FFB959',
+        'dark-on-secondary': '#3D2600',
+        'dark-secondary-container': '#8A5A00',
+        'dark-on-secondary-container': '#FFF2E7',
+        'dark-tertiary': '#9BB09F',
+        'dark-on-tertiary': '#1E2A20',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14110F',
+        'dark-on-background': '#F1ECE2',
+        'dark-surface': '#14110F',
+        'dark-surface-dim': '#14110F',
+        'dark-surface-bright': '#2D2520',
+        'dark-surface-container-lowest': '#0E0C0A',
+        'dark-surface-container-low': '#1B1613',
+        'dark-surface-container': '#231D19',
+        'dark-surface-container-high': '#2D2520',
+        'dark-surface-container-highest': '#382F29',
+        'dark-on-surface': '#F1ECE2',
+        'dark-surface-variant': '#382F29',
+        'dark-on-surface-variant': '#C9BFB4',
+        'dark-outline': '#9A8E84',
+        'dark-outline-variant': '#3D342E',
+        'dark-inverse-surface': '#F1ECE2',
+        'dark-inverse-on-surface': '#1B1613',
+        'dark-inverse-primary': '#8A5A00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'headline': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&amp;family=Vazirmatn:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-honey/20">
+
+  <div class="w-full max-w-3xl lg:max-w-5xl mx-auto min-h-[1024px] flex flex-col bg-light-surface-container-lowest md:shadow-sm md:border-x md:border-light-outline-variant/40" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Tablet Top Navigation Header -->
+    <header class="flex items-center justify-between px-gutter-lg pt-gutter-md pb-gutter-md border-b border-light-outline-variant/50">
+      <a href="#home" class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-honey inline-block" aria-hidden="true"></span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">هاما کالا</span>
+      </a>
+
+      <nav aria-label="ناوبری تبلت" class="flex items-center gap-gutter-lg">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">خانه</a>
+        <a href="#products" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">محصولات</a>
+        <a href="#categories" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">دسته‌بندی‌ها</a>
+        <a href="#about" class="font-label text-label-lg text-light-primary border-b-2 border-honey pb-1">درباره ما</a>
+        <a href="#tracking" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">پیگیری سفارش</a>
+      </nav>
+
+      <a href="#cart" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="سبد خرید، ۲ کالا" class="relative inline-flex items-center justify-center gap-1.5 min-w-10 h-10 px-3.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface hover:border-honey transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">سبد خرید</span>
+        <span data-design-text-token="label-sm" class="min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">۲</span>
+      </a>
+    </header>
+
+    <main class="px-gutter-lg pt-gutter-xl pb-gutter-xl flex flex-col gap-gutter-xl flex-1">
+      <!-- Split Story Section -->
+      <section aria-label="معرفی هاما کالا" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+        <div class="col-span-6 relative rounded-3xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 min-h-[280px]">
+          <img src="images/image_1.png" alt="محصولات طبیعی هاما کالا از خوانسار" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-primary/80 via-light-primary/30 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="inline-flex w-fit px-2.5 py-0.5 rounded-full bg-honey/90 text-light-primary font-label text-label-sm">قم · خوانسار</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-primary leading-tight">درباره هاما کالا</h1>
+          </div>
+        </div>
+
+        <div class="col-span-6 rounded-3xl bg-light-surface-container-low/70 border border-light-outline-variant/50 p-gutter-lg flex flex-col justify-center gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">اصالت خوانسار، قیمت مستقیم تولیدی</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty leading-relaxed">
+            آنلاین شاپ هاما کالا، یک فروشگاه اینترنتی مستقر در شهر قم است که محصولات طبیعی و باکیفیت شهرستان خوانسار در استان اصفهان را به‌صورت مستقیم از تولیدی‌ها خریداری و عرضه می‌کند.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">
+            قیمت‌های عرضه‌شده در این آنلاین شاپ قیمت‌های تولیدی است و ما همواره در تلاشیم محصولی اصیل، تازه و باکیفیت را با قیمت مناسب تولیدی به دست مشتریان عزیزمان در شهرهای مختلف برسانیم.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 Value Pillars -->
+      <section aria-label="ارزش‌های هاما کالا" class="grid grid-cols-3 gap-gutter-md">
+        <div class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-secondary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+          </span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">تامین مستقیم از خوانسار</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">خرید بی‌واسطه عسل، خشکبار و نان سنتی از تولیدکنندگان معتبر شهرستان خوانسار.</p>
+        </div>
+
+        <div class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-secondary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+          </span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">قیمت تولیدی و منصفانه</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">حذف واسطه‌ها برای ارائه کیفیت ممتاز با نرخ تولیدی به مشتریان در سراسر کشور.</p>
+        </div>
+
+        <div class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-secondary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+          </span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">بسته‌بندی و ارسال از قم</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">ارسال منظم و ایمن سفارش‌ها از شهر قم به تمام شهرهای ایران.</p>
+        </div>
+      </section>
+
+      <!-- Eitaa Channel & Support Card -->
+      <section aria-label="کانال و پشتیبانی ایتا" class="rounded-3xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1.5 max-w-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-honey-bright">ارتباط سریع در ایتا</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">کانال و پشتیبانی هاما کالا</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary/80">
+            برای مشاهده بارهای تازه، اطلاع از موجودی محصولات و ثبت سفارش یا پیگیری، در کانال ایتا همراه ما باشید.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm shrink-0">
+          <a href="https://eitaa.com/hamakala" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-12 px-gutter-lg py-2.5 rounded-full bg-honey-bright text-light-primary hover:bg-honey transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">عضویت در کانال ایتا</span>
+          </a>
+
+          <div class="rounded-full bg-light-primary-container border border-light-on-primary/15 px-gutter-md py-2 flex items-center justify-between gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/75">آیدی پشتیبانی:</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-honey-bright" dir="ltr">@Yasss1356</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Distinctive Dark Espresso Website Footer -->
+    <footer aria-label="فوتر وب‌سایت" class="mt-auto rounded-t-3xl bg-light-primary text-light-on-primary px-gutter-lg pt-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-12 gap-gutter-lg">
+        <div class="col-span-5 flex flex-col gap-2">
+          <a href="#home" class="inline-flex items-center gap-2 w-fit">
+            <span class="w-2.5 h-2.5 rounded-full bg-honey-bright inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">هاما کالا</span>
+          </a>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary/75 max-w-sm">
+            آنلاین شاپ مستقر در قم؛ عرضه مستقیم محصولات طبیعی و باکیفیت شهرستان خوانسار به قیمت تولیدی.
+          </p>
+        </div>
+
+        <div class="col-span-2 flex flex-col gap-2">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-honey-bright">دسترسی سریع</h3>
+          <nav aria-label="لینک‌های فوتر" class="flex flex-col gap-1.5">
+            <a href="#home" class="font-body text-body-md text-light-on-primary/80 hover:text-honey-bright transition-colors">خانه</a>
+            <a href="#products" class="font-body text-body-md text-light-on-primary/80 hover:text-honey-bright transition-colors">محصولات</a>
+            <a href="#categories" class="font-body text-body-md text-light-on-primary/80 hover:text-honey-bright transition-colors">دسته‌بندی‌ها</a>
+            <a href="#about" class="font-body text-body-md text-honey-bright transition-colors">درباره ما</a>
+            <a href="#tracking" class="font-body text-body-md text-light-on-primary/80 hover:text-honey-bright transition-colors">پیگیری سفارش</a>
+          </nav>
+        </div>
+
+        <div class="col-span-2 flex flex-col gap-2">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-honey-bright">محصولات</h3>
+          <ul class="flex flex-col gap-1.5">
+            <li><a href="#product-details" class="font-body text-body-md text-light-on-primary/80 hover:text-honey-bright transition-colors">عسل گون انگبین</a></li>
+            <li><a href="#products" class="font-body text-body-md text-light-on-primary/80 hover:text-honey-bright transition-colors">نان خوانساری</a></li>
+            <li><a href="#products" class="font-body text-body-md text-light-on-primary/80 hover:text-honey-bright transition-colors">مغز گردو و بادام</a></li>
+            <li><a href="#products" class="font-body text-body-md text-light-on-primary/80 hover:text-honey-bright transition-colors">کشمش، آلو و برگه</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-2">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-honey-bright">ارتباط با ما</h3>
+          <div class="flex flex-col gap-1.5 font-body text-body-md text-light-on-primary/80">
+            <span>شماره تماس: <a href="tel:09124527089" dir="ltr" class="hover:text-honey-bright transition-colors">09124527089</a></span>
+            <span>ایمیل: <a href="mailto:mirshah85seyed@gmail.com" dir="ltr" class="hover:text-honey-bright transition-colors">mirshah85seyed@gmail.com</a></span>
+            <span>پشتیبانی ایتا: <span dir="ltr">@Yasss1356</span></span>
+          </div>
+          <div class="flex items-center flex-wrap gap-2 pt-1">
+            <a href="https://eitaa.com/hamakala" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-honey-bright text-light-primary font-label text-label-sm hover:bg-honey transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">campaign</span>
+              <span>کانال ایتا</span>
+            </a>
+            <a href="#about" class="px-3 py-1.5 rounded-full bg-light-primary-container border border-light-on-primary/15 font-label text-label-sm text-light-on-primary hover:border-honey-bright transition-colors">درباره ما</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-light-on-primary/15 pt-gutter-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/65">© ۱۴۰۵ هاما کالا. تمامی حقوق محفوظ است.</p>
+      </div>
+    </footer>
+  </div>
+
+
+
+</body></html>
