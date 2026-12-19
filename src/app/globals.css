@@ -238,6 +238,65 @@
   max-width: 72rem;
 }
 
+.page-backdrop {
+  overflow: hidden;
+  background:
+    radial-gradient(36rem 32rem at 96% -6%, rgb(224 164 67 / 0.22), transparent 62%),
+    radial-gradient(34rem 30rem at 2% 104%, rgb(74 93 78 / 0.18), transparent 62%),
+    radial-gradient(24rem 24rem at 6% 10%, rgb(200 138 46 / 0.1), transparent 70%),
+    linear-gradient(180deg, #f6f1e8 0%, #f1eadf 52%, #f4efe6 100%);
+}
+
+.page-backdrop::before,
+.page-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.page-backdrop::before {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgb(138 90 0 / 0.28) 1.5px, transparent 1.7px),
+    radial-gradient(circle at 50% 50%, rgb(74 93 78 / 0.22) 1.5px, transparent 1.7px);
+  background-size:
+    26px 26px,
+    26px 26px;
+  background-position:
+    0 0,
+    13px 13px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.9) 0%,
+    transparent 16%,
+    transparent 84%,
+    rgb(0 0 0 / 0.9) 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.9) 0%,
+    transparent 16%,
+    transparent 84%,
+    rgb(0 0 0 / 0.9) 100%
+  );
+}
+
+.page-backdrop::after {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(27 22 19 / 0.06) 0 1px,
+    transparent 1px 14px
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    transparent 26%,
+    transparent 74%,
+    #000 100%
+  );
+  mask-image: linear-gradient(90deg, #000 0%, transparent 26%, transparent 74%, #000 100%);
+  opacity: 0.75;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

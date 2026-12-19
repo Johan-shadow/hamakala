@@ -9,6 +9,7 @@ import { resolveCartForRead, serializeCart } from '@/lib/cart/service';
 export const metadata: Metadata = {
   title: 'ورود و ثبت‌نام',
   description: 'ورود یا ثبت‌نام با شماره موبایل و کد تایید در هاما کالا.',
+  robots: { index: false, follow: true },
 };
 
 export const dynamic = 'force-dynamic';

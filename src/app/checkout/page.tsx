@@ -8,6 +8,7 @@ import { resolveCartForRead, serializeCart } from '@/lib/cart/service';
 export const metadata: Metadata = {
   title: 'تکمیل سفارش',
   description: 'ثبت نشانی و پرداخت سفارش هاما کالا.',
+  robots: { index: false, follow: true },
 };
 
 export const dynamic = 'force-dynamic';

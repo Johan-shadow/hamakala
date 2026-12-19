@@ -4,9 +4,12 @@ import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/catalog/product-card';
 import { PageHeader } from '@/components/layout/page-header';
 import { PageShell } from '@/components/layout/page-shell';
+import { OtherCategories } from '@/components/product/other-categories';
 import { ProductGallery } from '@/components/product/product-gallery';
 import { ProductPurchase } from '@/components/product/product-purchase';
-import { getProductBySlug, getProducts } from '@/lib/catalog/service';
+import { JsonLd } from '@/components/seo/json-ld';
+import { getCategories, getProductBySlug, getProducts } from '@/lib/catalog/service';
+import { breadcrumbSchema, jsonLdGraph, pageMetadata, productSchema } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,16 +22,38 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) return { title: 'محصول پیدا نشد' };
-  return {
-    title: product.name,
+  if (!product) {
+    return {
+      title: 'محصول پیدا نشد',
+      robots: { index: false, follow: true },
+    };
+  }
+
+  const originName = product.name.includes('خوانسار')
+    ? product.name
+    : `${product.name} خوانسار`;
+  const title = `خرید ${originName}`;
+
+  return pageMetadata({
+    title,
     description: product.description,
-    openGraph: {
-      title: product.name,
-      description: product.description,
-      images: [{ url: product.image }],
-    },
-  };
+    path: `/products/${product.slug}`,
+    keywords: [
+      ...new Set([
+        product.name,
+        title,
+        originName,
+        `قیمت ${product.name}`,
+        product.category.name,
+        `خرید ${product.category.name}`,
+        'محصولات خوانسار',
+        'خرید از خوانسار',
+        'هاما کالا',
+      ]),
+    ],
+    image: product.image,
+    imageAlt: `${product.name} اصل خوانسار`,
+  });
 }
 
 export default async function ProductDetailPage({
@@ -37,26 +62,41 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [product, products] = await Promise.all([getProductBySlug(slug), getProducts()]);
+  const [product, products, categories] = await Promise.all([
+    getProductBySlug(slug),
+    getProducts(),
+    getCategories(),
+  ]);
   if (!product) notFound();
 
   const gallery = product.gallery.length > 0 ? product.gallery : [product.image];
   const switcher = products.map((entry) => ({ slug: entry.slug, name: entry.name }));
+  const otherCategories = categories.filter((category) => category.slug !== product.category.slug);
 
   const sameCategory = products.filter(
     (entry) => entry.slug !== product.slug && entry.category.slug === product.category.slug
   );
-  const related =
-    sameCategory.length > 0
-      ? sameCategory
-      : fallbackRelated
-          .filter((entry) => entry !== product.slug)
-          .map((entry) => products.find((candidate) => candidate.slug === entry))
-          .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+  const fallback = fallbackRelated
+    .filter((entry) => entry !== product.slug)
+    .map((entry) => products.find((candidate) => candidate.slug === entry))
+    .filter(
+      (entry): entry is NonNullable<typeof entry> =>
+        Boolean(entry) && !sameCategory.some((item) => item.id === entry?.id)
+    );
+  const related = [...sameCategory, ...fallback].slice(0, 4);
   const relatedSubtitle =
     sameCategory.length > 0
-      ? `محصولات هم‌دسته · ${product.category.name}`
+      ? sameCategory.length >= related.length
+        ? `محصولات هم‌دسته · ${product.category.name}`
+        : 'محصولات هم‌دسته و پیشنهادی'
       : 'پیشنهادهای مکمل هاما کالا';
+
+  const breadcrumbs = [
+    { name: 'خانه', path: '/' },
+    { name: 'محصولات', path: '/products' },
+    { name: product.category.name, path: `/products?category=${product.category.slug}` },
+    { name: product.name, path: `/products/${product.slug}` },
+  ];
 
   return (
     <PageShell
@@ -64,6 +104,9 @@ export default async function ProductDetailPage({
       clip
       frameClassName="max-w-md md:my-6 md:min-h-[1024px] md:max-w-6xl md:gap-gutter-xl md:rounded-3xl md:border md:border-light-outline-variant/50 md:px-gutter-xl md:pb-gutter-xl md:pt-gutter-lg md:shadow-sm"
     >
+      <JsonLd
+        data={jsonLdGraph([breadcrumbSchema(breadcrumbs), productSchema(product)])}
+      />
       <div className="hidden md:block">
         <PageHeader backHref="/products" className="py-gutter-xs" />
       </div>
@@ -80,7 +123,7 @@ export default async function ProductDetailPage({
       {related.length > 0 ? (
         <section
           aria-label="محصولات مرتبط"
-          className="flex flex-col gap-gutter-md border-t border-light-outline-variant/50 px-page-margin pb-8 pt-gutter-xl md:px-0 md:pb-0"
+          className="flex flex-col gap-gutter-md border-t border-light-outline-variant/50 px-page-margin pb-gutter-xl pt-gutter-xl md:px-0 md:pb-gutter-lg"
         >
           <div className="flex items-center justify-between gap-gutter-sm">
             <h2 className="font-headline text-headline-md text-light-on-surface">محصولات مرتبط</h2>
@@ -101,6 +144,10 @@ export default async function ProductDetailPage({
           </Link>
         </section>
       ) : null}
+
+      <div className="px-page-margin pb-8 md:px-0 md:pb-0">
+        <OtherCategories categories={otherCategories} />
+      </div>
     </PageShell>
   );
 }

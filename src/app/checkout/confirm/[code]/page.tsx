@@ -16,6 +16,7 @@ import { formatDateTime, formatOrderCode } from '@/lib/format';
 export const metadata: Metadata = {
   title: 'تایید سفارش',
   description: 'نتیجه ثبت و پرداخت سفارش هاما کالا.',
+  robots: { index: false, follow: true },
 };
 
 export const dynamic = 'force-dynamic';

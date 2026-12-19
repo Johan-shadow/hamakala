@@ -1,13 +1,39 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CategoryCard } from '@/components/catalog/category-card';
 import { ProductCard } from '@/components/catalog/product-card';
 import { HeroSlider } from '@/components/home/hero-slider';
 import { PageShell } from '@/components/layout/page-shell';
+import { JsonLd } from '@/components/seo/json-ld';
 import { Icon } from '@/components/ui/icon';
 import { getCategories, getProducts } from '@/lib/catalog/service';
+import { itemListSchema, jsonLdGraph, pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'هاما کالا | خرید عسل طبیعی و نان خوانساری از خوانسار',
+  description:
+    'خرید آنلاین عسل طبیعی، نان خوانساری، مغز گردو، مغز بادام، کشمش، آلو خورشتی و برگه زردآلو مستقیم از خوانسار با قیمت تولیدی و ارسال به سراسر ایران از هاما کالا.',
+  path: '/',
+  absoluteTitle: true,
+  keywords: [
+    'خرید عسل طبیعی خوانسار',
+    'نان خوانساری',
+    'خرید نان خوانساری',
+    'محصولات خوانسار',
+    'خشکبار خوانسار',
+    'مغز گردو خوانسار',
+    'مغز بادام خوانسار',
+    'کشمش خوانسار',
+    'آلو خورشتی خوانسار',
+    'برگه زردآلو خوانسار',
+    'Khansar products',
+    'هاما کالا',
+  ],
+  imageAlt: 'خوراکی‌های اصیل خوانسار؛ عسل، نان خوانساری و مغزیجات',
+});
 
 const featuredSlugs = ['asal-gavan', 'non-khansari', 'gerdo-sefid', 'badam'];
 
@@ -38,6 +64,17 @@ export default async function HomePage() {
 
   return (
     <PageShell footer clip frameClassName="max-w-md md:max-w-3xl lg:max-w-6xl">
+      <JsonLd
+        data={jsonLdGraph([
+          itemListSchema({
+            name: 'محصولات منتخب خوانسار',
+            items: featured.map((product) => ({
+              name: product.name,
+              path: `/products/${product.slug}`,
+            })),
+          }),
+        ])}
+      />
       <HeroSlider />
 
       <main className="relative z-10 -mt-6 flex flex-col gap-gutter-xl rounded-t-3xl bg-light-surface-container-lowest px-page-margin pb-gutter-lg pt-gutter-lg md:px-gutter-xl md:pb-gutter-xl md:pt-gutter-xl">
@@ -53,9 +90,9 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="no-scrollbar flex gap-gutter-sm overflow-x-auto pb-1 md:grid md:grid-cols-4 md:gap-gutter-lg md:overflow-visible md:pb-0">
+          <div className="no-scrollbar flex gap-gutter-sm overflow-x-auto pb-1">
             {categories.map((category) => (
-              <div key={category.id} className="w-28 shrink-0 md:w-auto">
+              <div key={category.id} className="w-28 shrink-0">
                 <CategoryCard category={category} compact />
               </div>
             ))}

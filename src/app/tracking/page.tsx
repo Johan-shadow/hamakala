@@ -9,11 +9,15 @@ import { OrderStatusBadge, OrderTimeline } from '@/components/orders/order-timel
 import { getOrderTracking } from '@/lib/orders/service';
 import type { OrderItemView } from '@/lib/orders/types';
 import { formatNumber, formatOrderCode, formatToman, normalizeDigits } from '@/lib/format';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'پیگیری سفارش',
-  description: 'وضعیت سفارش خود را با شماره سفارش هاما کالا پیگیری کنید.',
-};
+  description:
+    'وضعیت سفارش خود را با کد سفارش در هاما کالا پیگیری کنید؛ مراحل ثبت، پرداخت، آماده‌سازی و ارسال سفارش از قم به سراسر ایران.',
+  path: '/tracking',
+  keywords: ['پیگیری سفارش هاما کالا', 'رهگیری خرید از خوانسار', 'وضعیت ارسال هاما کالا'],
+});
 
 export const dynamic = 'force-dynamic';
 

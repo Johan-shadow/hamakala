@@ -2,13 +2,27 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { PageHeader } from '@/components/layout/page-header';
 import { PageShell } from '@/components/layout/page-shell';
+import { JsonLd } from '@/components/seo/json-ld';
 import { Icon } from '@/components/ui/icon';
+import { breadcrumbSchema, jsonLdGraph, pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'درباره ما',
+export const metadata: Metadata = pageMetadata({
+  title: 'درباره هاما کالا | عرضه مستقیم خوراکی‌های خوانسار',
   description:
-    'هاما کالا؛ آنلاین شاپ مستقر در قم که محصولات طبیعی و باکیفیت خوانسار را مستقیم از تولیدی‌ها با قیمت تولیدی عرضه می‌کند.',
-};
+    'هاما کالا؛ آنلاین شاپ مستقر در قم که عسل طبیعی، نان خوانساری، مغزیجات و خشکبار خوانسار را مستقیم از تولیدی‌ها با قیمت تولیدی و بسته‌بندی بهداشتی عرضه می‌کند.',
+  path: '/about',
+  keywords: [
+    'درباره هاما کالا',
+    'فروشگاه محصولات خوانسار',
+    'خرید مستقیم از خوانسار',
+    'عسل طبیعی خوانسار',
+    'نان خوانساری',
+    'خشکبار خوانسار',
+    'قیمت تولیدی خوانسار',
+  ],
+  image: '/images/about/about-hero.webp',
+  imageAlt: 'محصولات طبیعی هاما کالا از خوانسار',
+});
 
 const pillars = [
   {
@@ -35,6 +49,14 @@ export default function AboutPage() {
       clip
       frameClassName="max-w-md md:min-h-[884px] md:max-w-3xl lg:max-w-5xl"
     >
+      <JsonLd
+        data={jsonLdGraph([
+          breadcrumbSchema([
+            { name: 'خانه', path: '/' },
+            { name: 'درباره ما', path: '/about' },
+          ]),
+        ])}
+      />
       <PageHeader className="px-page-margin pt-gutter-md pb-gutter-md" />
 
       <main className="flex flex-col gap-gutter-xl px-page-margin pb-gutter-xl pt-gutter-lg">
