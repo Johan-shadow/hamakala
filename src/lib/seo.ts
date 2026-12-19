@@ -8,15 +8,15 @@ export const SITE_DESCRIPTION =
 export const DEFAULT_OG_IMAGE = '/images/home/editorial-nuts.webp';
 export const ORGANIZATION_ID = '#organization';
 
+const PRODUCTION_URL = 'https://hamashop.vercel.app';
+
 function resolveSiteUrl() {
   const explicit = process.env.NEXT_PUBLIC_APP_URL?.trim();
   const isLocal = explicit ? /^https?:\/\/(localhost|127\.0\.0\.1)/.test(explicit) : false;
   if (explicit && (process.env.NODE_ENV !== 'production' || !isLocal)) {
     return explicit.replace(/\/+$/, '');
   }
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-  if (vercel) return `https://${vercel.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
-  return 'https://hamashop.vercel.app';
+  return PRODUCTION_URL;
 }
 
 export const SITE_URL = resolveSiteUrl();
