@@ -12,8 +12,9 @@ import { itemListSchema, jsonLdGraph, pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'هاما کالا | خرید عسل طبیعی و نان خوانساری از خوانسار',
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: 'هاما کالا | خرید عسل طبیعی و نان خوانساری از خوانسار',
   description:
     'خرید آنلاین عسل طبیعی، نان خوانساری، مغز گردو، مغز بادام، کشمش، آلو خورشتی و برگه زردآلو مستقیم از خوانسار با قیمت تولیدی و ارسال به سراسر ایران از هاما کالا.',
   path: '/',
@@ -33,7 +34,10 @@ export const metadata: Metadata = pageMetadata({
     'هاما کالا',
   ],
   imageAlt: 'خوراکی‌های اصیل خوانسار؛ عسل، نان خوانساری و مغزیجات',
-});
+  }),
+  other: { enamad: '334424152' },
+};
+
 
 const featuredSlugs = ['asal-gavan', 'non-khansari', 'gerdo-sefid', 'badam'];
 
