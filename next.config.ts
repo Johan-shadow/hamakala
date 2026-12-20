@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  compress: false,
   poweredByHeader: false,
   devIndicators: false,
   images: {
